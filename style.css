@@ -1,0 +1,22 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: Arial, sans-serif; line-height: 1.6; color: #222; }
+
+header { position: sticky; top: 0; background: #111; padding: 14px; }
+nav { display: flex; gap: 20px; justify-content: center; }
+nav a { color: #fff; text-decoration: none; }
+nav a:hover { color: #4da3ff; }
+
+.hero { text-align: center; padding: 100px 20px; background: #f2f6fb; }
+.hero h1 { font-size: 2.5rem; }
+.btn { display: inline-block; margin-top: 20px; padding: 12px 24px;
+       background: #0066ff; color: #fff; text-decoration: none; border-radius: 6px; }
+
+section { max-width: 800px; margin: auto; padding: 60px 20px; }
+h2 { margin-bottom: 20px; }
+
+.skills { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.skills li { background: #e8f0ff; padding: 8px 16px; border-radius: 20px; }
+
+.card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; }
+footer { text-align: center; padding: 20px; background: #111; color: #fff; }
