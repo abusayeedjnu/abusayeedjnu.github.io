@@ -7,7 +7,8 @@
 
   try {
     const savedTheme = localStorage.getItem("theme");
-    if (savedTheme) root.setAttribute("data-theme", savedTheme);
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
   } catch (_) {}
 
   themeButton.addEventListener("click", function () {
