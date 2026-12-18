@@ -8,94 +8,45 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%90%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eef2f5;--panel:#e2e9ee;--ink:#10202e;--muted:#4a5d6c;--line:#c3d0da;--accent:#0b6e8a;--accent-ink:#fff;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a24;--panel:#15252f;--ink:#e6edf2;--muted:#9db0bd;--line:#2a3d4a;--accent:#5cc3de;--accent-ink:#06222c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1a24;--panel:#15252f;--ink:#e6edf2;--muted:#9db0bd;--line:#2a3d4a;--accent:#5cc3de;--accent-ink:#06222c;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 "IBM Plex Sans",system-ui,Arial,sans-serif}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{max-width:960px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
-.brand{font:600 1.05rem "IBM Plex Serif",Georgia,serif;color:var(--ink);text-decoration:none}
-nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
-nav a:hover{color:var(--accent)}
-#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:4px 10px;font:inherit;font-size:.85rem;cursor:pointer}
-.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:72px 0 56px}
-.hero h1{font:600 clamp(2.2rem,5.5vw,3.6rem)/1.1 "IBM Plex Serif",Georgia,serif;letter-spacing:-.01em}
-.hero .role{margin-top:14px;font-size:1.15rem;color:var(--muted);max-width:34ch}
-.hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:11px 22px;border-radius:6px;text-decoration:none;font-weight:500;background:var(--accent);color:var(--accent-ink)}
-.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
-.who{display:flex;gap:18px;align-items:center;margin-bottom:22px}
-.who img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
-.path{width:100%;height:auto}
-.path .l{stroke:var(--accent);stroke-width:2;fill:none;stroke-dasharray:5 5}
-.path .n{fill:var(--panel);stroke:var(--accent);stroke-width:2}
-.path text{fill:var(--ink);font:500 13px "IBM Plex Sans",sans-serif;text-anchor:middle}
-section{padding:52px 0;border-top:1px solid var(--line)}
-h2{font:600 1.7rem "IBM Plex Serif",Georgia,serif;margin-bottom:22px}
-.lead{max-width:68ch;font-size:1.08rem}
-.lead+.lead{margin-top:14px}
-.entry{display:grid;grid-template-columns:150px 1fr;gap:6px 28px;padding:0 0 26px 20px;border-left:2px solid var(--line);position:relative;margin-left:4px}
-.entry:last-child{padding-bottom:0}
-.entry::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-.when{color:var(--muted);font-size:.92rem;padding-top:2px}
-.entry h3{font-size:1.05rem;font-weight:600}
-.entry .org{color:var(--muted)}
-.entry ul{margin:8px 0 0 18px;max-width:64ch}
-.entry li{margin-top:4px}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px}
-.skills h3{font-size:1rem;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--accent)}
-.skills ul{list-style:none}
-.skills li{padding:4px 0;border-bottom:1px solid var(--line)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.two ul{margin-left:18px}
-.two li{margin-top:6px}
-.contact{background:var(--panel);border-radius:10px;padding:30px}
-.contact p+p{margin-top:8px}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.9rem}
-@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:44px}.entry{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#top">Abu Sayeed</a>
+    <a class="brand" href="#top"><span>AS</span><strong>Abu Sayeed</strong></a>
     <nav aria-label="Main">
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#activities">Activities</a><a href="#contact">Contact</a>
-      <button id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch between light and dark theme"><span class="theme-icon" aria-hidden="true"></span></button>
     </nav>
   </div>
 </header>
 
 <main id="top" class="wrap">
   <div class="hero">
-    <div>
-      <div class="who">
-        <img src="profile.jpg" alt="Portrait of Abu Sayeed" onerror="this.parentNode.remove()">
-      </div>
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> Network &amp; Systems Engineer</p>
       <h1>Abu Sayeed</h1>
-      <p class="role">Assistant System Engineer on the Core Access Team, keeping ISP networks stable and reliable.</p>
+      <p class="role">I keep core and access networks <strong>stable, secure, and connected.</strong></p>
       <div class="cta">
         <a class="btn" href="#contact">Get in touch</a>
         <a class="btn alt" href="https://www.linkedin.com/in/abusayeed13" target="_blank" rel="noopener">LinkedIn</a>
       </div>
+      <div class="hero-meta">
+        <span><b>Core Access</b><small>Amber IT Limited</small></span>
+        <span><b>Dhaka</b><small>Bangladesh</small></span>
+      </div>
     </div>
-    <svg class="path" viewBox="0 0 360 220" role="img" aria-label="Diagram of a network path from core to access to customer">
-      <path class="l" d="M60 110 H180 M180 110 H300 M180 110 L120 40 M180 110 L120 180 M300 110 L340 60 M300 110 L340 160"/>
-      <circle class="n" cx="60" cy="110" r="26"/><text x="60" y="115">Core</text>
-      <circle class="n" cx="180" cy="110" r="26"/><text x="180" y="115">Access</text>
-      <circle class="n" cx="300" cy="110" r="26"/><text x="300" y="115">Edge</text>
-      <circle class="n" cx="120" cy="40" r="14"/><circle class="n" cx="120" cy="180" r="14"/>
-      <circle class="n" cx="340" cy="60" r="14"/><circle class="n" cx="340" cy="160" r="14"/>
-    </svg>
+    <div class="network-card portrait-card" aria-label="Portrait of Abu Sayeed">
+      <div class="network-grid"></div>
+      <div class="status"><i></i> Network operational</div>
+      <img class="portrait" src="profile.jpg" alt="Abu Sayeed">
+      <div class="portrait-tag">
+        <small>Currently at</small>
+        <strong>Amber IT Limited</strong>
+      </div>
+      <div class="metric"><b>Core</b><small>Access Network</small></div>
+    </div>
   </div>
 
   <section id="about">
@@ -135,10 +86,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   <section id="skills">
     <h2>Skills</h2>
     <div class="skills">
-      <div><h3>Networking</h3><ul><li>VLAN</li><li>Routing and switching</li><li>Network configuration</li><li>Network monitoring</li><li>Troubleshooting</li><li>ISP core and access support</li></ul></div>
-      <div><h3>Systems</h3><ul><li>Linux</li><li>Windows</li><li>Server management</li><li>IT infrastructure support</li><li>Hardware and software support</li></ul></div>
-      <div><h3>Operations</h3><ul><li>Incident handling</li><li>Performance monitoring</li><li>Reporting and documentation</li><li>Research and data analysis</li><li>Stakeholder coordination</li></ul></div>
-      <div><h3>Learning now</h3><ul><li>BGP routing</li><li>MikroTik (MTCNA)</li><li>Cybersecurity</li><li>Web development</li></ul></div>
+      <div class="skill-card"><h3>Networking</h3><ul><li>VLAN</li><li>Routing and switching</li><li>Network configuration</li><li>Network monitoring</li><li>Troubleshooting</li><li>ISP core and access support</li></ul></div>
+      <div class="skill-card"><h3>Systems</h3><ul><li>Linux</li><li>Windows</li><li>Server management</li><li>IT infrastructure support</li><li>Hardware and software support</li></ul></div>
+      <div class="skill-card"><h3>Operations</h3><ul><li>Incident handling</li><li>Performance monitoring</li><li>Reporting and documentation</li><li>Research and data analysis</li><li>Stakeholder coordination</li></ul></div>
+      <div class="skill-card"><h3>Learning now</h3><ul><li>BGP routing</li><li>MikroTik (MTCNA)</li><li>Cybersecurity</li><li>Web development</li></ul></div>
     </div>
   </section>
 
@@ -177,17 +128,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 
 <footer><div class="wrap">&copy; 2026 Abu Sayeed. Dhaka, Bangladesh.</div></footer>
 
-<script>
-(function(){
-  var root=document.documentElement,btn=document.getElementById("theme");
-  try{var s=localStorage.getItem("theme");if(s)root.setAttribute("data-theme",s)}catch(e){}
-  btn.addEventListener("click",function(){
-    var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
-    var next=dark?"light":"dark";
-    root.setAttribute("data-theme",next);
-    try{localStorage.setItem("theme",next)}catch(e){}
-  });
-})();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
