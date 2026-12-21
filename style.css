@@ -274,3 +274,23 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
 .portrait-card { isolation: isolate; }
 .portrait { mix-blend-mode: multiply; }
 :root[data-theme="dark"] .portrait-card { background: linear-gradient(145deg, #ffffff 0%, #e4ecee 100%); }
+
+/* Tools section */
+#ex{width:100%;margin-top:14px;font-size:1.4rem;text-align:right}#ans{text-align:right;font-size:1.8rem;font-weight:800;overflow-wrap:anywhere}
+.keys{display:grid;gap:6px;margin-top:8px}#gen{grid-template-columns:repeat(4,1fr)}#sci{grid-template-columns:repeat(5,1fr)}
+.keys button{font:600 1rem Manrope,sans-serif;padding:12px 2px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.keys button.eq{background:var(--accent);color:#fff}[hidden]{display:none!important}#hist{list-style:none;margin-top:10px;color:var(--muted);text-align:right;overflow-wrap:anywhere}
+.new{font-size:.7rem;background:var(--accent);color:#fff;border-radius:6px;padding:2px 8px;vertical-align:middle;margin-left:10px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:18px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick button{font:600 .9rem Manrope,sans-serif;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:#fff}
+.link{flex:1;min-width:12px;height:2px;background:var(--accent-2)}
+.box input,.box select{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:16px;overflow-wrap:anywhere}
+.term{font-family:ui-monospace,monospace;background:#09151b;color:#d5f5ee;white-space:pre-wrap;max-height:260px;overflow:auto;margin:18px 0 0;padding:16px;border-radius:12px}
+.cmd{display:flex;gap:8px;margin-top:8px}.cmd input{flex:1;min-width:0}
+@media(max-width:860px){.link{display:none}}
+#toolmenu{position:fixed;z-index:30;display:grid;min-width:200px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+#toolmenu a{padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:700}
+#toolmenu a:hover,#toolmenu a:focus-visible{background:var(--surface-2)}
