@@ -23,11 +23,11 @@
   <div class="wrap">
     <a class="brand" href="#top"><span>AS</span><strong>Abu Sayeed Chowdhury</strong></a>
     <nav aria-label="Main">
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#tools" aria-haspopup="true" aria-expanded="false">Tools</a><a href="#education">Education</a><a href="#activities">Activities</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="tools.html" aria-haspopup="true" aria-expanded="false">Tools</a><a href="#education">Education</a><a href="#activities">Activities</a><a href="#contact">Contact</a>
       <button id="theme" type="button" aria-label="Switch between light and dark theme"><span class="theme-icon" aria-hidden="true"></span></button>
     </nav>
   </div>
-  <div id="toolmenu" hidden><a href="#calculator">Calculator</a><a href="#subnet">Subnet Calculator</a><a href="#terminal">Terminal</a></div>
+  <div id="toolmenu" hidden><a href="tools.html#subnet">Subnet Calculator</a><a href="tools.html#terminal">Terminal</a></div>
 </header>
 
 <main id="top" class="wrap">
@@ -90,13 +90,6 @@
   </section>
 
   
-<section id="tools"><h2>Network tools</h2>
-<div class="box" id="calculator"><h3>Calculator</h3><div class="pick" id="modes"><button data-m="gen" aria-pressed="true">General</button><button data-m="sci" aria-pressed="false">Scientific</button><button id="ang" hidden>DEG</button></div>
-<input id="ex" aria-label="Expression" placeholder="0" autocomplete="off"><div id="ans" aria-live="polite">= 0</div>
-<div class="keys" id="sci" hidden></div><div class="keys" id="gen"></div><ul id="hist"></ul></div>
-<div class="box" id="subnet"><h3>Subnet calculator</h3><div class="pick"><input id="ip" value="192.168.10.25" aria-label="IPv4 address"><select id="cidr" aria-label="Prefix length"></select></div><div class="out" id="res" aria-live="polite"></div></div>
-<div class="box" id="terminal"><h3>Terminal</h3><pre class="term" id="log">Type help and press Enter.</pre><div class="cmd"><input id="in" aria-label="Terminal command" placeholder="help"></div></div></section>
-
 <section id="education">
     <h2>Education</h2>
     <div class="entry"><div class="when">Session 2021-22</div><div><h3>Master of Social Science in Sociology</h3><p class="org">Jagannath University, Dhaka</p></div></div>
@@ -148,6 +141,6 @@
 <footer><div class="wrap">&copy; 2026 Abu Sayeed. Dhaka, Bangladesh.</div></footer>
 
 <script src="script.js"></script>
-<script src="tools.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>
