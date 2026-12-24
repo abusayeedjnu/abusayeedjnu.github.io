@@ -1,6 +1,6 @@
 (function(){
 const $=i=>document.getElementById(i);
-const link=document.querySelector('nav a[href="tools.html"]'),menu=$('toolmenu');let timer;
+const link=document.querySelector('nav a[href="/tools/"]'),menu=$('toolmenu');let timer;
 function show(){clearTimeout(timer);menu.hidden=false;const b=link.getBoundingClientRect();menu.style.top=(b.bottom+8)+'px';menu.style.left=Math.max(8,Math.min(b.left,innerWidth-menu.offsetWidth-8))+'px';link.setAttribute('aria-expanded','true')}
 function hide(){menu.hidden=true;link.setAttribute('aria-expanded','false')}
 const later=()=>{timer=setTimeout(hide,250)};
