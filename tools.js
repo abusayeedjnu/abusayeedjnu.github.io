@@ -58,7 +58,7 @@ function show(){clearTimeout(timer);menu.hidden=false;const b=link.getBoundingCl
 function hide(){menu.hidden=true;link.setAttribute('aria-expanded','false')}
 const later=()=>{timer=setTimeout(hide,250)};
 [link,menu].forEach(el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')show()});el.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')later()});el.addEventListener('focusin',()=>{if(el==menu)clearTimeout(timer)})});
-link.addEventListener('click',e=>{e.preventDefault();menu.hidden?show():hide()});
+link.addEventListener('click',hide);
 link.addEventListener('keydown',e=>{if(e.key=='ArrowDown'){e.preventDefault();show();menu.querySelector('a').focus()}});
 menu.addEventListener('click',hide);
 document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&!link.contains(e.target))hide()});
