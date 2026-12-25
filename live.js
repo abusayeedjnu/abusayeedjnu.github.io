@@ -2,11 +2,12 @@
 const $=id=>document.getElementById(id);
 if(!$('live'))return;
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+const t12=(d,z)=>d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true,timeZone:z});
 function tick(){const n=new Date();
-$('lv-time').textContent=n.toLocaleTimeString('en-GB',{hour12:false});
+$('lv-time').textContent=t12(n);
 $('lv-date').textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 $('lv-tz').textContent=(tz?tz.replace(/_/g,' ')+' · ':'')+'UTC'+(n.getTimezoneOffset()<=0?'+':'-')+String(Math.floor(Math.abs(n.getTimezoneOffset())/60)).padStart(2,'0')+':'+String(Math.abs(n.getTimezoneOffset())%60).padStart(2,'0');
-$('lv-dhaka').textContent='Dhaka '+n.toLocaleTimeString('en-GB',{hour12:false,timeZone:'Asia/Dhaka'});}
+$('lv-dhaka').textContent='Dhaka '+t12(n,'Asia/Dhaka');}
 tick();setInterval(tick,1000);
 const get=(u,ms=6000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).finally(()=>clearTimeout(t))};
 const norm={
