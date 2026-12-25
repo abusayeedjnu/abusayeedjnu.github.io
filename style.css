@@ -305,3 +305,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
 .live-card span,.live-card em{color:var(--muted);font-size:.82rem;font-style:normal;overflow-wrap:anywhere}
 .live-card button{align-self:flex-start;margin-top:4px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-weight:700;font-size:.78rem;font-family:inherit;cursor:pointer}
 .live-card button:hover{border-color:var(--accent)}
+
+.pick label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.pick label input,.pick label select{font-weight:500;color:var(--ink)}
+.box .note{margin-top:10px;font-size:.8rem;color:var(--muted)}

@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Network Tools | Abu Sayeed</title>
-<meta name="description" content="Subnet calculator and an interactive terminal by Abu Sayeed.">
+<meta name="description" content="Subnet, VLSM, fiber power budget and bandwidth calculators, plus an interactive terminal, by Abu Sayeed.">
+<link rel="canonical" href="https://abusayeedjnu.github.io/tools/">
 <meta name="theme-color" content="#16a085">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%90%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,13 +22,16 @@
       <button id="theme" type="button" aria-label="Switch between light and dark theme"><span class="theme-icon" aria-hidden="true"></span></button>
     </nav>
   </div>
-  <div id="toolmenu" hidden><a href="/tools/#subnet">Subnet Calculator</a><a href="/tools/#terminal">Terminal</a></div>
+  <div id="toolmenu" hidden><a href="/tools/#subnet">Subnet Calculator</a><a href="/tools/#vlsm">VLSM Calculator</a><a href="/tools/#fiber">Fiber Power Budget</a><a href="/tools/#bandwidth">Bandwidth</a><a href="/tools/#terminal">Terminal</a></div>
 </header>
 
 <main id="top" class="wrap">
 <section id="tools"><h2>Network tools</h2>
 <p><a href="/" style="color:var(--accent)">&larr; Back to portfolio</a></p>
 <div class="box" id="subnet"><h3>Subnet calculator</h3><div class="pick"><input id="ip" value="192.168.10.25" aria-label="IPv4 address"><select id="cidr" aria-label="Prefix length"></select></div><div class="out" id="res" aria-live="polite"></div></div>
+<div class="box" id="vlsm"><h3>VLSM calculator</h3><div class="pick"><label>Base network<input id="vb" value="10.0.0.0/24" aria-label="Base network, for example 10.0.0.0/24"></label><label>Hosts needed per subnet, comma separated<input id="vr" value="100, 50, 25, 10" aria-label="Hosts needed per subnet"></label></div><pre class="term" id="vo" aria-live="polite"></pre></div>
+<div class="box" id="fiber"><h3>Fiber power budget</h3><div class="pick"><label>Tx power (dBm)<input id="ft" type="number" value="3" step="0.1"></label><label>Length (km)<input id="fl" type="number" value="10" min="0" step="0.1"></label><label>Fiber loss (dB/km)<input id="fa" type="number" value="0.35" min="0" step="0.01"></label><label>Splitter<select id="fs"><option value="0">None</option><option value="3.5">1:2</option><option value="7.2">1:4</option><option value="10.5" selected>1:8</option><option value="13.8">1:16</option><option value="17.1">1:32</option><option value="20.5">1:64</option></select></label><label>Connectors (0.3 dB each)<input id="fc" type="number" value="4" min="0" step="1"></label><label>Splices (0.1 dB each)<input id="fj" type="number" value="2" min="0" step="1"></label><label>Rx sensitivity (dBm)<input id="fr" type="number" value="-27" step="0.1"></label></div><pre class="term" id="fo" aria-live="polite"></pre><p class="note">Typical values only. Use your equipment datasheet and OTDR readings for real designs.</p></div>
+<div class="box" id="bandwidth"><h3>Bandwidth and download time</h3><div class="pick"><label>Speed (Mbps)<input id="bs" type="number" value="100" min="0" step="any"></label><label>File size<input id="bz" type="number" value="1" min="0" step="any"></label><label>Unit<select id="bu"><option value="1">MB</option><option value="1000" selected>GB</option><option value="1000000">TB</option></select></label></div><pre class="term" id="bo" aria-live="polite"></pre><p class="note">Decimal units (1 GB = 1000 MB). Real transfers are usually a little slower because of protocol overhead.</p></div>
 <div class="box" id="terminal"><h3>Terminal</h3><pre class="term" id="log">Type help and press Enter.</pre><div class="cmd"><input id="in" aria-label="Terminal command" placeholder="help"></div></div></section>
 
 </main>
