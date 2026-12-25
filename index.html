@@ -31,6 +31,15 @@
 </header>
 
 <main id="top" class="wrap">
+  <section id="live" class="live" aria-label="Live connection details">
+    <div class="live-head"><span class="live-dot" aria-hidden="true"></span><b>Live connection</b><small id="lv-note">Looked up in your browser through ipwho.is. This site does not store it.</small></div>
+    <div class="live-grid">
+      <div class="live-card"><small>Your date and time</small><strong id="lv-time" aria-hidden="true">--:--:--</strong><span id="lv-date">Loading</span><em id="lv-tz"></em><em id="lv-dhaka"></em></div>
+      <div class="live-card"><small>Your public IP</small><strong id="lv-ip" class="mono">Looking up</strong><button type="button" id="lv-copy" hidden>Copy IP</button></div>
+      <div class="live-card"><small>ASN</small><strong id="lv-asn" class="mono">Looking up</strong><span id="lv-isp"></span></div>
+      <div class="live-card"><small>Approximate location</small><strong id="lv-place">Looking up</strong></div>
+    </div>
+  </section>
   <div class="hero">
     <div class="hero-copy">
       <p class="eyebrow"><span></span> Assistant System Engineer</p>
@@ -142,5 +151,6 @@
 
 <script src="script.js"></script>
 <script src="menu.js"></script>
+<script src="live.js"></script>
 </body>
 </html>

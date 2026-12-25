@@ -291,3 +291,17 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
 #toolmenu{position:fixed;z-index:30;display:grid;min-width:200px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
 #toolmenu a{padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:700}
 #toolmenu a:hover,#toolmenu a:focus-visible{background:var(--surface-2)}
+
+/* Live connection panel */
+.live{margin-top:26px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.live-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px;font-size:.9rem}
+.live-head small{color:var(--muted);flex:1 1 260px}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(86,209,184,.2)}
+.live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.live-card{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;background:var(--surface-2);min-width:0}
+.live-card small{color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.live-card strong{font-size:1.35rem;line-height:1.25;overflow-wrap:anywhere}
+.live-card .mono,#lv-time{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.live-card span,.live-card em{color:var(--muted);font-size:.82rem;font-style:normal;overflow-wrap:anywhere}
+.live-card button{align-self:flex-start;margin-top:4px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-weight:700;font-size:.78rem;font-family:inherit;cursor:pointer}
+.live-card button:hover{border-color:var(--accent)}
