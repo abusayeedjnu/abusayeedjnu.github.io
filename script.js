@@ -48,7 +48,9 @@
   sections.forEach(function (section) { sectionObserver.observe(section); });
 })();
 
-(function(){const $=i=>document.getElementById(i),o=$('out'),q=s=>[...document.querySelectorAll(s)].map(e=>e.textContent.trim());
+(function(){const $=i=>document.getElementById(i),o=$('out'),cli=$('cli');
+if(!o||!cli)return;
+const q=s=>[...document.querySelectorAll(s)].map(e=>e.textContent.trim());
 const c={help:()=>'Commands: whoami, experience, skills, education, contact, tools, clear',
 whoami:()=>'Abu Sayeed Chowdhury\nAssistant System Engineer, Core Access Team\nAmber IT Limited, Dhaka',
 experience:()=>q('#experience li').join('\n'),

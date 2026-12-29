@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Abu Sayeed</title>
+<meta name="description" content="Web and software projects by Abu Sayeed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><span>AS</span><strong>Abu Sayeed Chowdhury</strong></a>
+    <nav aria-label="Main">
+      <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#skills">Skills</a><a class="nt" href="/tools/" aria-haspopup="true" aria-expanded="false">Net-Tools</a><a class="pt active" href="/projects/" aria-haspopup="true" aria-expanded="false">Projects</a><a href="/#education">Education</a><a href="/#activities">Activities</a><a href="/#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch between light and dark theme"><span class="theme-icon" aria-hidden="true"></span></button>
+    </nav>
+  </div>
+  <div id="toolmenu" hidden><a href="/tools/#subnet">Subnet Calculator</a><a href="/tools/#vlsm">VLSM Calculator</a><a href="/tools/#fiber">Fiber Power Budget</a><a href="/tools/#bandwidth">Bandwidth</a><a href="/tools/#terminal">Terminal</a></div>
+  <div id="projectmenu" hidden><a href="/projects/#dailybdpress">DailyBDPress</a><a href="/projects/#pjzone">Premium Zone</a></div>
+</header>
+
+<main id="top" class="wrap">
+  <section id="projects" class="projects-page">
+    <div class="projects-heading">
+      <div>
+        <p class="eyebrow"><span></span> Selected Work</p>
+        <h2>Projects</h2>
+      </div>
+      <p class="lead">Two Complete Web Applications Covering Newsroom Publishing and an Online Storefront.</p>
+    </div>
+
+    <article class="project-card" id="dailybdpress">
+      <div class="project-preview daily-preview" aria-label="DailyBDPress website preview">
+        <div class="browser-bar"><i></i><i></i><i></i><span>dailybdpress.vercel.app</span></div>
+        <div class="news-mockup">
+          <div class="news-top"><b>DAILY BD PRESS</b><span>Bangla News</span></div>
+          <div class="news-layout">
+            <div class="news-main"></div>
+            <div class="news-side"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-status"><span>Live</span><small>Web Application</small></div>
+        <h3>DailyBDPress</h3>
+        <p>A Responsive Bangla News Homepage with Supabase-Powered Authentication, Roles, Publishing, Image Storage and Public Article Pages.</p>
+        <div class="tech-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span></div>
+        <div class="project-actions">
+          <a class="btn" href="https://dailybdpress.vercel.app" target="_blank" rel="noopener">Live Preview</a>
+          <a class="btn alt" href="https://github.com/abusayeedjnu/dailybdpress" target="_blank" rel="noopener">View Code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" id="pjzone">
+      <div class="project-preview pj-preview" aria-label="Premium Zone website preview">
+        <div class="browser-bar"><i></i><i></i><i></i><span>pjzone.vercel.app</span></div>
+        <div class="store-mockup">
+          <div class="store-nav"><b>PREMIUM ZONE</b><span>Search&nbsp;&nbsp; Bag</span></div>
+          <div class="store-layout">
+            <div class="store-hero"><small>The everyday edit</small><strong>Make it yours.</strong></div>
+            <div class="store-panels"><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-status"><span>Live</span><small>eCommerce</small></div>
+        <h3>Premium Zone</h3>
+        <p>A Responsive Storefront for Clothing, Jerseys and Gadgets with Product Filtering, Wishlist, Cart, Custom Jersey Design and WhatsApp Checkout.</p>
+        <div class="tech-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span></div>
+        <div class="project-actions">
+          <a class="btn" href="https://pjzone.vercel.app" target="_blank" rel="noopener">Live Preview</a>
+          <a class="btn alt" href="https://github.com/abusayeedjnu/pjzone" target="_blank" rel="noopener">View Code</a>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer><div class="wrap">&copy; 2026 Abu Sayeed. Dhaka, Bangladesh.</div></footer>
+<script src="/script.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>
