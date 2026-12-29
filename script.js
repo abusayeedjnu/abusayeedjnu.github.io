@@ -8,7 +8,7 @@
   try {
     const savedTheme = localStorage.getItem("theme");
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    root.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+    root.setAttribute("data-theme", savedTheme || "dark");
   } catch (_) {}
 
   themeButton.addEventListener("click", function () {
@@ -47,3 +47,16 @@
 
   sections.forEach(function (section) { sectionObserver.observe(section); });
 })();
+
+(function(){const $=i=>document.getElementById(i),o=$('out'),q=s=>[...document.querySelectorAll(s)].map(e=>e.textContent.trim());
+const c={help:()=>'Commands: whoami, experience, skills, education, contact, tools, clear',
+whoami:()=>'Abu Sayeed Chowdhury\nAssistant System Engineer, Core Access Team\nAmber IT Limited, Dhaka',
+experience:()=>q('#experience li').join('\n'),
+skills:()=>[...document.querySelectorAll('.skill-card')].map(k=>'['+k.querySelector('h3').textContent+'] '+[...k.querySelectorAll('li')].map(l=>l.textContent).join(', ')).join('\n'),
+education:()=>q('#education .entry h3').join('\n'),
+contact:()=>[...document.querySelectorAll('.contact-links a')].map(a=>[...a.children].map(s=>s.textContent).join(': ')).join('\n'),
+tools:()=>q('#toolmenu a').join('\n')};
+function run(v){const n=v.trim().toLowerCase();if(!n)return;if(n=='clear'){o.textContent='';return}o.textContent+='$ '+v.trim()+'\n'+(Object.hasOwn(c,n)?c[n]():'Command Not Found. Type help.')+'\n\n';o.scrollTop=o.scrollHeight}
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>run(b.textContent));
+$('cli').onsubmit=e=>{e.preventDefault();run($('cmd').value);$('cmd').value=''};
+o.textContent='Type help or Click a Command Below.\n\n';run('whoami')})();

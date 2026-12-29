@@ -15,14 +15,14 @@ a:d=>{if(!d.success)throw 0;const c=d.connection||{};return{ip:d.ip,asn:c.asn?'A
 b:d=>{if(!d.ip)throw 0;return{ip:d.ip,asn:d.asn||'',isp:d.org||'',place:[d.city,d.country_name].filter(Boolean).join(', ')}},
 c:d=>{if(!d.ip)throw 0;return{ip:d.ip,asn:'',isp:'',place:''}}};
 function show(r){
-$('lv-ip').textContent=r.ip;$('lv-asn').textContent=r.asn||'Not available';
-$('lv-isp').textContent=r.isp||'Not available';$('lv-place').textContent=r.place||'Not available';
+$('lv-ip').textContent=r.ip;$('lv-asn').textContent=r.asn||'Not Available';
+$('lv-isp').textContent=r.isp||'Not Available';$('lv-place').textContent=r.place||'Not Available';
 $('lv-copy').hidden=false;$('live').classList.add('ready')}
-function fail(){['lv-ip','lv-asn','lv-isp','lv-place'].forEach(i=>$(i).textContent='Unavailable');$('lv-note').textContent='Could not look up your connection. An ad blocker or a network filter may be blocking the request.'}
+function fail(){['lv-ip','lv-asn','lv-isp','lv-place'].forEach(i=>$(i).textContent='Unavailable');$('lv-note').textContent='Could Not Look Up Your Connection. An Ad Blocker or a Network Filter May Be Blocking the Request.'}
 get('https://ipwho.is/').then(norm.a)
 .catch(()=>get('https://ipapi.co/json/').then(norm.b))
 .catch(()=>get('https://api.ipify.org?format=json').then(norm.c))
 .then(show,fail);
 $('lv-copy').onclick=function(){const v=$('lv-ip').textContent,b=this;
-(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy IP',1500)},()=>{b.textContent='Copy failed';setTimeout(()=>b.textContent='Copy IP',1500)})};
+(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy IP',1500)},()=>{b.textContent='Copy Failed';setTimeout(()=>b.textContent='Copy IP',1500)})};
 })();

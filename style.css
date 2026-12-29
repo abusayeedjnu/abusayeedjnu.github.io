@@ -397,3 +397,24 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* new colour grading on top of the original layout and fonts */
+:root[data-theme="dark"]{--surface:#0e121b;--surface-2:#090c13;--ink:#f8fafc}
+nav{gap:2px;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
+nav a{padding:6px 12px;border-radius:99px}nav a::after{display:none}
+nav a:hover,nav a.active{background:rgba(16,185,129,.12);color:var(--accent)}
+nav a.nt{display:inline-flex;align-items:center;gap:6px;color:var(--accent);white-space:nowrap}
+#theme{border:0;background:none;width:32px;height:30px;color:var(--amber)}
+.live,.skill-card,.two>div{background:var(--surface)}
+.live-card strong,.live-card .mono,#lv-time{color:var(--accent)}
+.hero{grid-template-columns:1.25fr .75fr}
+.role strong{color:var(--accent-2)}
+.network-card{width:100%;max-width:370px;justify-self:end;border:3px solid transparent;background:linear-gradient(155deg,#eef4f7,#cbd7e0) padding-box,linear-gradient(135deg,#10b981,#f59e0b) border-box!important}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.shell{background:#090c13;border:1px solid #1e293b;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);font:12px/1.7 "JetBrains Mono",monospace;color:#e2e8f0}
+.bar{display:flex;gap:6px;align-items:center;padding:11px 16px;background:#0e121b;border-bottom:1px solid #1e293b}.bar i{width:10px;height:10px;border-radius:50%;background:#f43f5e}.bar i+i{background:#f59e0b}.bar i+i+i{background:#10b981}.bar span{margin:auto;color:#94a3b8}
+#out{height:270px;overflow:auto;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid #1e293b}.chips button{font:inherit;font-size:11px;background:#0e121b;color:#cbd5e1;border:1px solid #1e293b;border-radius:6px;padding:2px 9px;cursor:pointer}.chips button:hover{color:#10b981;border-color:#10b981}
+#cli{display:flex;gap:8px;padding:11px 16px;border-top:1px solid #1e293b;background:#07090e}#cli label{color:#10b981;font-weight:700;white-space:nowrap}#cli input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit}#cli:focus-within{box-shadow:inset 0 0 0 1px #10b981}
+@media(max-width:1060px){header{height:auto}header .wrap{flex-wrap:wrap;padding-block:10px}nav{max-width:100%;overflow-x:auto}}
+@media(max-width:960px){.hero,.about-grid{grid-template-columns:minmax(0,1fr)}.network-card{justify-self:center}}
