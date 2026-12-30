@@ -508,3 +508,5 @@ nav a[href="#contact"],nav a[href="/#contact"]{order:6}
 .list{display:grid;gap:12px}.row{align-items:center;padding:12px}.row img{width:150px;height:110px;object-fit:cover;border-radius:10px;flex:none}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.cat svg{color:var(--accent)}.cat span{color:var(--muted);font-size:.85rem}.cat:hover{border-color:var(--accent)}
 @media(max-width:640px){.cats{grid-template-columns:1fr}.row img{width:90px;height:80px}.row .bd{display:none}}
+
+.post .cover{width:100%;border-radius:16px;margin:12px 0}.post .body img{max-width:100%}.post .body p,.post .body li{color:var(--muted);margin:8px 0}.post .body h3{margin:18px 0 6px}

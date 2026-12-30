@@ -1,106 +1,33 @@
-<!doctype html>
-<html lang="bn">
-<head>
-  <meta name="robots" content="noindex,nofollow">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio Admin</title>
-<link rel="icon" type="image/png" href="/favicon.png">
-  <style>[hidden]{display:none!important}</style>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/admin/admin.css?v=logo">
-</head>
-<body>
-  <div id="loginScreen" class="login-screen">
-    <div class="login-card">
-      <div class="login-brand"><img src="/as-mark.png" alt="" style="height:46px;width:auto"><div><b>Abu Sayeed</b><small>Portfolio Console</small></div></div>
-      <form id="loginForm">
-        <label>Email<input id="email" type="email" autocomplete="username" required></label>
-        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
-        <button class="primary" type="submit">Secure sign in</button>
-        <p id="loginError" class="error" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
-
-  <div id="app" class="admin-app" hidden>
-    <aside class="sidebar">
-      <a class="brand logo" href="/" aria-label="Abu Sayeed Chowdhury, Home"><img src="/as-mark.png" alt="" width="240" height="168"><span class="bn" aria-hidden="true"><b><em>A</em>bu <em>S</em>ayeed</b><small>Chowdhury</small></span></a>
-      <nav id="sideNav" aria-label="Admin navigation">
-        <button class="active" data-view="dashboard"><i>⌂</i> Overview</button>
-        <button data-view="profile"><i>◉</i> Profile</button>
-        <button data-view="content"><i>▦</i> Sections</button>
-        <button data-view="media"><i>▧</i> Media</button>
-      </nav>
-      <div class="sidebar-foot">
-        <a href="/" target="_blank">View portfolio ↗</a>
-        <button id="downloadJson" type="button">Export content JSON</button>
-        <button id="signOut" type="button">Sign out</button>
-      </div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <button id="mobileMenu" class="icon-button" type="button" aria-label="Open menu">☰</button>
-        <div><small id="greeting">Admin console</small><h1 id="pageTitle">Overview</h1></div>
-        <div class="top-actions"><span id="saveStatus" class="save-status">Synced</span><button id="publishTop" class="primary" type="button">Publish changes</button></div>
-      </header>
-
-      <section class="view active" id="dashboardView">
-        <div class="metric-grid">
-          <article><small>Published content</small><strong id="metricSections">—</strong><em>Content collections</em></article>
-          <article><small>Last published</small><strong id="metricUpdated">—</strong><em id="metricUpdatedFull">Not available</em></article>
-          <article><small>System status</small><strong class="status-ok">● Online</strong><em>Supabase connected</em></article>
-        </div>
-      </section>
-
-      <section class="view" id="profileView">
-        <div class="panel form-panel">
-          <div class="panel-head"><div><small>Identity</small><h2>Profile & hero</h2></div></div>
-          <div class="form-grid">
-            <label>Full name<input id="profileName"></label>
-            <label>Role / eyebrow<input id="profileRole"></label>
-            <label>Headline (put **green words** between stars)<textarea id="profileHeadline" rows="2"></textarea></label>
-            <label>Company<input id="profileCompany"></label>
-            <label>Location<input id="profileLocation"></label>
-            <label>Portrait URL<input id="profilePortrait"></label>
-            <label>LinkedIn URL<input id="profileLinkedin"></label>
-            <label>Email<input id="profileEmail" type="email"></label>
-            <label>GitHub URL<input id="profileGithub"></label>
-            <label>About paragraph 1<textarea id="profileAbout1" rows="4"></textarea></label>
-            <label>About paragraph 2<textarea id="profileAbout2" rows="4"></textarea></label>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="contentView">
-        <div class="content-tabs">
-          <button class="active" data-editor="experience">Experience</button>
-          <button data-editor="skills">Skills</button>
-          <button data-editor="education">Education</button>
-          <button data-editor="activities">Activities</button>
-          <button data-editor="contact">Contact</button>
-        </div>
-        <div class="panel form-panel">
-          <div class="panel-head"><div><small>Content editor</small><h2 id="editorTitle">Experience</h2></div><button id="addCollectionItem" class="secondary" type="button">+ Add item</button></div>
-          <div id="collectionEditor"></div>
-        </div>
-      </section>
-
-      <section class="view" id="mediaView">
-        <div class="panel form-panel">
-          <div class="panel-head"><div><small>Portfolio media</small><h2>Media library</h2></div></div>
-          <label class="upload-box" id="uploadBox"><input id="mediaFile" type="file" accept="image/*"><span>Choose or drop an image</span><small>Public URL will be copied after upload</small></label>
-          <div id="mediaGrid" class="media-grid"></div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <div id="toast" class="toast" aria-live="polite"></div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
-  <script src="/admin/admin.js?v=home2"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin Panel | Abu Sayeed</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;max-width:1100px;padding:16px;background:#07090e;color:#f8fafc;font:15px/1.5 system-ui,sans-serif}
+input,select,textarea{width:100%;padding:10px;margin:4px 0;background:#0e121b;color:#f8fafc;border:1px solid #1e293b;border-radius:8px;font:inherit}
+button{padding:8px 13px;margin:3px;border:1px solid #1e293b;border-radius:8px;background:#0e121b;color:#f8fafc;cursor:pointer;font:inherit}
+button.go,button.on{background:#10b981;color:#07090e;font-weight:700}.bar{position:sticky;top:0;background:#07090e;padding:6px 0;z-index:2}
+iframe{width:100%;height:72vh;border:1px solid #1e293b;border-radius:12px;background:#07090e}
+#body{min-height:300px;border:1px solid #1e293b;border-radius:8px;padding:14px;background:#0e121b}#body pre{background:#07090e;padding:10px;white-space:pre-wrap}#body img{max-width:100%}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid #1e293b;border-radius:10px;padding:8px 12px;margin:6px 0}
+.cats label{display:inline-block;margin-right:14px}.cats input{width:auto}#msg{position:sticky;bottom:0;background:#07090e;color:#f59e0b;padding:8px 0}
+</style></head><body>
+<form id="login"><h1>Admin Login</h1><input id="email" type="email" placeholder="Email" required><input id="password" type="password" placeholder="Password" required><button class="go">Sign In</button></form>
+<div id="app" hidden>
+<p><button id="tPages" class="on">Pages</button><button id="tBlog">Blog &amp; Insights</button><button id="out">Sign Out</button></p>
+<section id="pages">
+<div class="bar"><select id="page"><option value="/">Home Page</option><option value="/profile/">Professional Profile Page</option><option value="/projects/">Projects Page</option></select>
+<span id="tools"><button data-c="bold">Bold</button><button data-a="link">Link</button><button data-a="img">Image</button><button data-a="copy">Duplicate Block</button><button data-a="up">Move Up</button><button data-a="down">Move Down</button><button data-a="del">Delete Block</button><button data-c="undo">Undo Typing</button></span>
+<button class="go" id="savePage">Publish Page</button><button id="resetPage">Reset to Original</button></div>
+<iframe id="frame" title="Page editor"></iframe></section>
+<section id="blog" hidden>
+<div id="listView"><button class="go" id="new">New Article</button><button id="import" hidden>Import Existing 3 Articles</button>
+<input id="search" type="search" placeholder="Search articles..."><select id="fCat"></select><select id="fStatus"><option value="">All Status</option><option value="published">Published</option><option value="draft">Draft</option></select><div id="list"></div></div>
+<div id="editView" hidden><button id="back">← Back</button>
+<input id="title" placeholder="Title"><input id="slug" placeholder="Link name (english-words-with-dashes)"><textarea id="summary" placeholder="Short summary"></textarea>
+<div class="cats" id="cats"></div>
+<label>Cover image<input id="cover" type="file" accept="image/jpeg,image/png,image/webp"></label><input id="coverUrl" placeholder="Cover image address">
+<label>Date<input id="date" type="date"></label><select id="status"><option value="draft">Draft (hidden)</option><option value="published">Published</option></select><label><input id="featured" type="checkbox" style="width:auto"> Featured article</label>
+<div class="bar" id="bt"><button data-c="formatBlock" data-v="h3">Heading</button><button data-c="formatBlock" data-v="p">Paragraph</button><button data-c="bold">Bold</button><button data-c="insertUnorderedList">List</button><button data-c="formatBlock" data-v="pre">Code</button><button data-a="link">Link</button><button data-a="img">Image</button></div>
+<div id="body" contenteditable="true"></div><button class="go" id="save">Save Article</button><button id="remove">Delete Article</button></div></section>
+</div><input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden><div id="msg" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+<script src="/admin/panel.js?v=1"></script></body></html>
