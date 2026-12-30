@@ -56,7 +56,7 @@ whoami:()=>'Abu Sayeed Chowdhury\nAssistant System Engineer, Core Access Team\nA
 experience:()=>q('#experience li').join('\n'),
 skills:()=>[...document.querySelectorAll('.skill-card')].map(k=>'['+k.querySelector('h3').textContent+'] '+[...k.querySelectorAll('li')].map(l=>l.textContent).join(', ')).join('\n'),
 education:()=>q('#education .entry h3').join('\n'),
-contact:()=>[...document.querySelectorAll('.contact-links a')].map(a=>[...a.children].map(s=>s.textContent).join(': ')).join('\n'),
+contact:()=>[...document.querySelectorAll('.contact-links a')].map(a=>[...a.children].map(s=>s.textContent).join(': ')).join('\n')||'Open the Contact Section on the Home Page: /#contact',
 tools:()=>q('#toolmenu a').join('\n')};
 function run(v){const n=v.trim().toLowerCase();if(!n)return;if(n=='clear'){o.textContent='';return}o.textContent+='$ '+v.trim()+'\n'+(Object.hasOwn(c,n)?c[n]():'Command Not Found. Type help.')+'\n\n';o.scrollTop=o.scrollHeight}
 document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>run(b.textContent));

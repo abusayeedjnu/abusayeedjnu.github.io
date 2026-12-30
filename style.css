@@ -487,3 +487,11 @@ nav a[href="#contact"],nav a[href="/#contact"]{order:6}
 .post pre{background:#090c13;color:#e2e8f0;border:1px solid #1e293b;border-radius:10px;padding:12px 14px;overflow-x:auto;font:13px/1.7 "JetBrains Mono",monospace;margin:4px 0 12px}
 .post small,.post-card small{color:var(--accent)}
 .post-step,.post-card{min-height:0!important}
+
+/* home: links to the profile page */
+.links-up{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.up{display:block;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none}
+.up:hover,.up:focus-visible{border-color:var(--accent)}.up p{color:var(--muted);margin:8px 0 14px}.up span{color:var(--accent);font-weight:700}
+@media(max-width:640px){.links-up{grid-template-columns:1fr}}
+
+#insights .up:only-child{grid-column:1/-1}#insights small{color:var(--accent)}#insights h3{margin-top:4px}.all{margin-top:16px}.all a{color:var(--accent);font-weight:700}

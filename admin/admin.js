@@ -60,6 +60,8 @@
   async function readSite() {
     const html = await (await fetch("/", { cache: "no-store" })).text();
     const doc = new DOMParser().parseFromString(html, "text/html");
+    const profileHtml = await (await fetch("/profile/", { cache: "no-store" })).text();
+    doc.body.append(...new DOMParser().parseFromString(profileHtml, "text/html").querySelectorAll("main > section"));
     const text = (sel, root = doc) => root.querySelector(sel)?.textContent.trim() || "";
     const lines = (root) => [...root.querySelectorAll("li")].map((li) => li.textContent.trim()).join("\n");
     const entries = (id) => [...doc.querySelectorAll(id + " > .entry")].map((e) => ({

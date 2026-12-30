@@ -21,14 +21,7 @@ menus.forEach(({link,menu})=>{
   function hide(){menu.hidden=true;link.setAttribute('aria-expanded','false')}
   const later=()=>{timer=setTimeout(hide,250)};
   [link,menu].forEach(el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')show()});el.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')later()})});
-  link.addEventListener('click',function(event){
-    if(link.classList.contains('pf')){
-      event.preventDefault();
-      if(!menu.hidden&&event.pointerType!=='mouse'){hide();}else{show();}
-      return;
-    }
-    hide();
-  });
+  link.addEventListener('click',hide);
   link.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();show();menu.querySelector('a').focus()}});
   menu.addEventListener('click',hide);
 });
