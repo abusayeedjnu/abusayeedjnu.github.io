@@ -454,3 +454,7 @@ nav a.ni svg{flex:none}
 
 /* mobile: show every menu item without swiping */
 @media(max-width:640px){header{position:static}header .wrap{height:auto}nav{flex-wrap:wrap;justify-content:center;border-radius:18px;overflow:visible;width:100%}.brand strong{display:inline}}
+
+/* real screenshots of the two projects */
+.project-preview{height:auto!important;min-height:0;align-self:center}
+.project-preview img.shot{display:block;width:100%;height:auto;aspect-ratio:16/10}
