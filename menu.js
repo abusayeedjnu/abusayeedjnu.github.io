@@ -24,7 +24,7 @@ menus.forEach(({link,menu})=>{
   link.addEventListener('click',function(event){
     if(link.classList.contains('pf')){
       event.preventDefault();
-      if(!menu.hidden){hide();}else{show();}
+      if(!menu.hidden&&event.pointerType!=='mouse'){hide();}else{show();}
       return;
     }
     hide();
