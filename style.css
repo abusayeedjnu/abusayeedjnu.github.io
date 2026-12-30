@@ -451,3 +451,6 @@ nav a.ni svg{flex:none}
 
 @media(max-width:960px){.projects-heading{align-items:start;flex-direction:column}.projects-heading .lead{text-align:left}.project-card{grid-template-columns:1fr}.project-info p{min-height:auto}}
 @media(max-width:640px){.projects-page{padding-top:42px}.project-card{padding:12px}.project-preview{height:280px}.news-mockup,.store-mockup{height:242px}.news-main{height:155px}.store-layout{height:188px}.store-hero{height:174px}.store-hero strong{font-size:24px}.project-info{padding:16px 8px}}
+
+/* mobile: show every menu item without swiping */
+@media(max-width:640px){header{position:static}header .wrap{height:auto}nav{flex-wrap:wrap;justify-content:center;border-radius:18px;overflow:visible;width:100%}.brand strong{display:inline}}
