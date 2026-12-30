@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Admin</title>
+  <style>[hidden]{display:none!important}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand"><span>AS</span><div><b>Abu Sayeed</b><small>Portfolio Console</small></div></div>
+      <form id="loginForm">
+        <label>Email<input id="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Secure sign in</button>
+        <p id="loginError" class="error" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="app" class="admin-app" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="/"><span>AS</span><strong>Abu Sayeed</strong></a>
+      <nav id="sideNav" aria-label="Admin navigation">
+        <button class="active" data-view="dashboard"><i>⌂</i> Overview</button>
+        <button data-view="profile"><i>◉</i> Profile</button>
+        <button data-view="content"><i>▦</i> Sections</button>
+        <button data-view="media"><i>▧</i> Media</button>
+        <button data-view="analytics"><i>↗</i> Analytics</button>
+        <button data-view="settings"><i>⚙</i> Settings</button>
+      </nav>
+      <div class="sidebar-foot">
+        <a href="/" target="_blank">View portfolio ↗</a>
+        <button id="signOut" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="mobileMenu" class="icon-button" type="button" aria-label="Open menu">☰</button>
+        <div><small id="greeting">Admin console</small><h1 id="pageTitle">Overview</h1></div>
+        <div class="top-actions"><span id="saveStatus" class="save-status">Synced</span><button id="publishTop" class="primary" type="button">Publish changes</button></div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="metric-grid">
+          <article><small>Total page views</small><strong id="metricViews">—</strong><em>Recorded events</em></article>
+          <article><small>Published content</small><strong id="metricSections">—</strong><em>Content collections</em></article>
+          <article><small>Last published</small><strong id="metricUpdated">—</strong><em id="metricUpdatedFull">Not available</em></article>
+          <article><small>System status</small><strong class="status-ok">● Online</strong><em>Supabase connected</em></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel chart-panel"><div class="panel-head"><div><small>Traffic</small><h2>Recent page views</h2></div><select id="chartRange"><option value="7">7 days</option><option value="30">30 days</option></select></div><div id="trafficChart" class="bar-chart"></div></article>
+          <article class="panel"><div class="panel-head"><div><small>Activity</small><h2>Latest events</h2></div></div><div id="recentEvents" class="activity-list"></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="profileView">
+        <div class="panel form-panel">
+          <div class="panel-head"><div><small>Identity</small><h2>Profile & hero</h2></div></div>
+          <div class="form-grid">
+            <label>Full name<input id="profileName"></label>
+            <label>Role / eyebrow<input id="profileRole"></label>
+            <label>Headline / role text<textarea id="profileHeadline" rows="2"></textarea></label>
+            <label>Company<input id="profileCompany"></label>
+            <label>Location<input id="profileLocation"></label>
+            <label>Portrait URL<input id="profilePortrait"></label>
+            <label>LinkedIn URL<input id="profileLinkedin"></label>
+            <label>Email<input id="profileEmail" type="email"></label>
+            <label>GitHub URL<input id="profileGithub"></label>
+            <label>About paragraph 1<textarea id="profileAbout1" rows="4"></textarea></label>
+            <label>About paragraph 2<textarea id="profileAbout2" rows="4"></textarea></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="contentView">
+        <div class="content-tabs">
+          <button class="active" data-editor="experience">Experience</button>
+          <button data-editor="skills">Skills</button>
+          <button data-editor="education">Education</button>
+          <button data-editor="activities">Activities</button>
+          <button data-editor="contact">Contact</button>
+        </div>
+        <div class="panel form-panel">
+          <div class="panel-head"><div><small>Content editor</small><h2 id="editorTitle">Experience</h2></div><button id="addCollectionItem" class="secondary" type="button">+ Add item</button></div>
+          <div id="collectionEditor"></div>
+        </div>
+      </section>
+
+      <section class="view" id="mediaView">
+        <div class="panel form-panel">
+          <div class="panel-head"><div><small>Portfolio media</small><h2>Media library</h2></div></div>
+          <label class="upload-box" id="uploadBox"><input id="mediaFile" type="file" accept="image/*"><span>Choose or drop an image</span><small>Public URL will be copied after upload</small></label>
+          <div id="mediaGrid" class="media-grid"></div>
+        </div>
+      </section>
+
+      <section class="view" id="analyticsView">
+        <div class="panel"><div class="panel-head"><div><small>Monitoring</small><h2>Event log</h2></div><button id="refreshEvents" class="secondary" type="button">Refresh</button></div><div id="analyticsEvents" class="event-table"></div></div>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="panel form-panel">
+          <div class="panel-head"><div><small>Backend</small><h2>Supabase settings</h2></div></div>
+          <div class="form-grid">
+            <label>Project URL<input id="settingsUrl"></label>
+            <label>Anonymous key<textarea id="settingsKey" rows="4"></textarea></label>
+            <label>Connection status<input id="settingsStatus" value="Checking..." readonly></label>
+          </div>
+          <div class="settings-actions"><button id="saveSettings" class="primary" type="button">Save configuration</button><button id="downloadJson" class="secondary" type="button">Export content JSON</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
