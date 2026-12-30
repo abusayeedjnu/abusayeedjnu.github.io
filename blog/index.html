@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=blog">
+<link rel="stylesheet" href="/style.css?v=blog2">
 </head>
 <body>
 <header>
@@ -35,17 +35,22 @@
     <a href="/profile/#activities">Activities &amp; Leadership</a>
   </div>
 </header>
-<main id="top" class="wrap">
-  <section class="projects-page">
-    <div class="projects-heading"><div><p class="eyebrow"><span></span> Knowledge Base</p><h2>Blog &amp; Insights</h2></div><p class="lead">Notes on networking, infrastructure operations and practical engineering.</p></div>
-    <article class="skill-card post-card"><small>Network Engineering</small><h3><a href="/blog/vlan-troubleshooting/">A Step by Step Guide to VLAN Troubleshooting</a></h3><p>Seven Checks for Cisco and MikroTik, from the Physical Port to the Gateway.</p><p><a class="btn" href="/blog/vlan-troubleshooting/">Read Article</a></p></article>
-    <div class="skills">
-      <article class="skill-card"><h3>ISP Core Operations</h3><ul><li>Incident response fundamentals</li><li>Core and access troubleshooting</li><li>Service reliability practices</li></ul></article>
-      <article class="skill-card"><h3>Network Engineering</h3><ul><li>VLAN and routing design</li><li>Network monitoring</li><li>Performance analysis</li></ul></article>
-      <article class="skill-card"><h3>Systems &amp; Tools</h3><ul><li>Linux and Windows operations</li><li>Server administration</li><li>Infrastructure documentation</li></ul></article>
-    </div>
-  </section>
-</main>
+<main id="top" class="wrap"><section class="projects-page blog">
+<p class="eyebrow"><span></span> Knowledge &amp; Experience</p><h2>Ideas, Knowledge &amp; Technical Experiences.</h2><p class="lead">Sharing What I Learn, Build, Troubleshoot and Explore.</p>
+<input id="q" type="search" placeholder="Search Articles, Tutorials..." aria-label="Search Articles">
+<div class="filters"><button type="button" aria-pressed="true" data-f="">All Posts</button><button type="button" aria-pressed="false" data-f="Networking">Networking</button><button type="button" aria-pressed="false" data-f="System Administration">System Administration</button><button type="button" aria-pressed="false" data-f="Device Configuration">Device Configuration</button><button type="button" aria-pressed="false" data-f="Technical Tutorials">Technical Tutorials</button><button type="button" aria-pressed="false" data-f="Articles &amp; Research">Articles &amp; Research</button><button type="button" aria-pressed="false" data-f="Experiences &amp; Insights">Experiences &amp; Insights</button></div>
+<h3 class="bh" id="fh">Featured Article</h3><a class="bl feature" href="/blog/vlan-troubleshooting/" data-cat="Networking|Technical Tutorials"><img src="/blog/img/vlan.svg" alt="" width="800" height="450"><span class="bt"><small class="tag">Networking</small><strong>A Step by Step Guide to VLAN Troubleshooting</strong><span class="bd">Seven Checks for Cisco and MikroTik, from the Physical Port to the Gateway.</span><em>2 Min Read</em></span></a>
+<h3 class="bh" id="lh">Latest Articles</h3><div class="list"><a class="bl row" href="/blog/mikrotik-basic-configuration/" data-cat="Device Configuration|Networking"><img src="/blog/img/mikrotik.svg" alt="" width="800" height="450"><span class="bt"><small class="tag">Device Configuration</small><strong>MikroTik Basic Router Configuration</strong><span class="bd">Secure Login, Addresses, Firewall, DHCP and NAT on RouterOS v7.</span><em>2 Min Read</em></span></a><a class="bl row" href="/blog/rhel8-local-yum-repository/" data-cat="System Administration|Technical Tutorials"><img src="/blog/img/yum.svg" alt="" width="800" height="450"><span class="bt"><small class="tag">System Administration</small><strong>Setting Up a Local YUM Repository in RHEL 8</strong><span class="bd">Use the Installation ISO as a Package Source on an Offline Server.</span><em>2 Min Read</em></span></a></div>
+<p id="none" hidden>No Articles Here Yet.</p>
+<h3 class="bh">Categories</h3><div class="cats"><button type="button" class="cat" data-f="Networking"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"/></svg><strong>Networking</strong><span>Routing, Switching, VLAN, BGP, OSPF, ISP Networking</span></button><button type="button" class="cat" data-f="System Administration"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg><strong>System Administration</strong><span>Windows Server, Linux, Active Directory, DNS, DHCP</span></button><button type="button" class="cat" data-f="Device Configuration"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><strong>Device Configuration</strong><span>MikroTik, Cisco, Router, Switch, Firewall</span></button><button type="button" class="cat" data-f="Technical Tutorials"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg><strong>Technical Tutorials</strong><span>Step-by-Step Guides, Troubleshooting and Practical Solutions</span></button><button type="button" class="cat" data-f="Articles &amp; Research"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zM12 6v14"/></svg><strong>Articles &amp; Research</strong><span>Sociology, Research, Technology and Analytical Writing</span></button><button type="button" class="cat" data-f="Experiences &amp; Insights"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10c1 1 1 2 1 2h6s0-1 1-2a6 6 0 00-4-10z"/></svg><strong>Experiences &amp; Insights</strong><span>Career Journey, Learning, Activities and Personal Insights</span></button></div>
+</section></main>
+<script>
+(function(){const q=document.getElementById('q'),all=[...document.querySelectorAll('.bl')],chips=[...document.querySelectorAll('.filters button')];let f='';
+function run(){const t=q.value.trim().toLowerCase();let n=0;all.forEach(a=>{const ok=(!f||a.dataset.cat.split('|').includes(f))&&a.textContent.concat(a.dataset.cat).toLowerCase().includes(t);a.hidden=!ok;if(ok)n++});
+document.getElementById('none').hidden=n>0;document.getElementById('fh').hidden=all[0].hidden;document.getElementById('lh').hidden=all.slice(1).every(a=>a.hidden);
+chips.forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f))}
+q.oninput=run;document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;run();if(b.classList.contains('cat'))q.scrollIntoView({behavior:'smooth',block:'center'})})})();
+</script>
 <footer><div class="wrap">&copy; 2026 Abu Sayeed. Dhaka, Bangladesh.</div></footer>
 <script src="/script.js"></script>
 <script src="/menu.js?v=3"></script>

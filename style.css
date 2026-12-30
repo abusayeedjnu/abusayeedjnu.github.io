@@ -495,3 +495,16 @@ nav a[href="#contact"],nav a[href="/#contact"]{order:6}
 @media(max-width:640px){.links-up{grid-template-columns:1fr}}
 
 #insights .up:only-child{grid-column:1/-1}#insights small{color:var(--accent)}#insights h3{margin-top:4px}.all{margin-top:16px}.all a{color:var(--accent);font-weight:700}
+
+/* blog index */
+#insights .links-up{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.blog{max-width:900px;margin:auto}.blog [hidden]{display:none!important}
+#q{width:100%;margin-top:20px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.filters button{padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 .8rem inherit;font-family:inherit;cursor:pointer}
+.filters button[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.bh{margin:34px 0 14px;font-size:1.15rem}.bl{display:flex;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden}.bl:hover{border-color:var(--accent)}
+.bt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 20px}.tag{color:var(--accent);text-transform:uppercase;font-weight:800;letter-spacing:.06em}.bd{color:var(--muted);font-size:.9rem}.bl em{color:var(--muted);font-size:.8rem;font-style:normal}
+.feature{flex-direction:column}.feature img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.feature strong{font-size:1.4rem}
+.list{display:grid;gap:12px}.row{align-items:center;padding:12px}.row img{width:150px;height:110px;object-fit:cover;border-radius:10px;flex:none}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.cat svg{color:var(--accent)}.cat span{color:var(--muted);font-size:.85rem}.cat:hover{border-color:var(--accent)}
+@media(max-width:640px){.cats{grid-template-columns:1fr}.row img{width:90px;height:80px}.row .bd{display:none}}
