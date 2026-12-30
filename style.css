@@ -456,3 +456,15 @@ nav a.ni svg{flex:none}
 /* real screenshots of the two projects */
 .project-preview{height:auto!important;min-height:0;align-self:center}
 .project-preview img.shot{display:block;width:100%;height:auto;aspect-ratio:16/10}
+
+/* AS logo + name lockup */
+.brand.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand.logo img{height:40px;width:auto;display:block}
+.brand.logo .bn{display:flex;flex-direction:column;align-items:flex-start;width:auto;height:auto;background:none;border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible;line-height:1}
+.brand.logo b{font:700 19px/1.05 "Space Grotesk",sans-serif;letter-spacing:-.01em;color:var(--logo-ink);white-space:nowrap}
+.brand.logo em{font-style:normal;background:linear-gradient(135deg,#00f5a0,#00a9c0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand.logo small{font:500 11px/1.2 "Space Grotesk",sans-serif;letter-spacing:.27em;margin-top:3px;color:var(--logo-sub);text-transform:none;display:block}
+:root{--logo-ink:#0f172a;--logo-sub:#475569}
+:root[data-theme="dark"]{--logo-ink:#eafaf6;--logo-sub:#9fbcb4}
+:root[data-theme="dark"] .brand.logo img{filter:brightness(1.18)}
+:root:not([data-theme="dark"]) .brand.logo em{background-image:linear-gradient(135deg,#00a878,#00778c)}
