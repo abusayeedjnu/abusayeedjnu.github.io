@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=ins">
-<script>if(/^#(about|experience|skills|education|activities|professional-profile)$/.test(location.hash))location.replace("/profile/"+(location.hash=="#professional-profile"?"":location.hash))</script>
+<link rel="stylesheet" href="style.css?v=home2">
+<script>if(/^#(skills|education|activities|professional-profile)$/.test(location.hash))location.replace("/profile/"+(location.hash=="#professional-profile"?"":location.hash))</script>
 </head>
 <body>
 <header>
@@ -80,12 +80,28 @@
     </div>
   </div>
 
-  <section id="overview">
-    <h2>Professional Profile</h2>
-    <div class="links-up">
-      <a class="up" href="/profile/#experience"><h3>Experience</h3><p>Core and Access Network Work at Amber IT Limited, and Earlier Roles.</p><span>View Experience →</span></a>
-      <a class="up" href="/profile/#skills"><h3>Skills</h3><p>Networking, Systems, Operations and What I Am Learning Now.</p><span>View Skills →</span></a>
+  <section id="about"><div class="about-grid"><div>
+    <h2>About Me</h2>
+    <p class="lead">I Work on the Core and Access Side of an Internet Service Provider. My Days Involve Monitoring the Network, Troubleshooting Faults, Handling Incidents and Making Sure Customers Stay Connected.</p>
+    <p class="lead">I Came to Networking from a Sociology Degree, with Experience in Research, Data Collection, Reporting and Journalism. That Background Helps Me Document Clearly, Communicate with Different Teams and Check Details Carefully Before I Act.</p>
+  </div><div class="shell"><div class="bar"><i></i><i></i><i></i><span>sayeed@amberit: ~</span></div><div id="out" aria-live="polite"></div>
+<div class="chips"><button type="button">help</button><button type="button">whoami</button><button type="button">experience</button><button type="button">skills</button><button type="button">education</button><button type="button">contact</button><button type="button">clear</button></div>
+<form id="cli"><label for="cmd">sayeed@amberit:~$</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder="Type a Command..."></form></div></div></section>
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="entry">
+      <div class="when">Feb 2026 to Present</div>
+      <div>
+        <h3>Assistant System Engineer, Core Access Team</h3>
+        <p class="org">Amber IT Limited</p>
+        <ul>
+          <li>Monitor the Network and Troubleshoot Faults across ISP Core and Access Infrastructure.</li>
+          <li>Work with VLANs, Routing and Network Configuration.</li>
+          <li>Handle Incidents and Track Performance to Keep Services Stable and Reliable.</li>
+        </ul>
+      </div>
     </div>
+    <p class="all"><a href="/profile/">View Full Professional Profile →</a> &nbsp; <a href="/profile/#skills">View Skills →</a></p>
   </section>
 
 
@@ -118,7 +134,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 <script src="portfolio-store.js"></script>
-<script src="script.js?v=prof"></script>
+<script src="script.js?v=home2"></script>
 <script src="menu.js?v=3"></script>
 <script src="live.js"></script>
 </body>
