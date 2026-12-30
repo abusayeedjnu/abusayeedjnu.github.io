@@ -468,3 +468,27 @@ nav a.ni svg{flex:none}
 :root[data-theme="dark"]{--logo-ink:#eafaf6;--logo-sub:#9fbcb4}
 :root[data-theme="dark"] .brand.logo img{filter:brightness(1.18)}
 :root:not([data-theme="dark"]) .brand.logo em{background-image:linear-gradient(135deg,#00a878,#00778c)}
+
+/* Professional Profile grouped navigation */
+#profilemenu{width:250px!important;max-width:calc(100vw - 24px)!important;height:auto!important;min-height:0!important;max-height:none!important;gap:2px!important;padding:6px!important;overflow:hidden!important}
+#profilemenu>a{width:100%;min-height:38px;display:flex;align-items:center;padding:9px 12px;border-radius:8px;color:var(--ink)!important;text-decoration:none;font-size:.88rem;font-weight:700}
+#profilemenu>a:hover,#profilemenu>a:focus-visible{background:var(--surface-2)}
+.profile-menu-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;color:var(--muted)}
+.profile-menu-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#profilemenu>a>span:last-child{display:grid}
+#profilemenu>a b{font-size:.88rem;font-weight:800}
+#profilemenu>a small{color:var(--muted);font-size:.72rem}
+.profile-anchor{display:block;height:0;scroll-margin-top:84px}
+
+header:has(nav a.pf:hover) #profilemenu,
+header:has(nav a.pf:focus) #profilemenu,
+#profilemenu.force-open{display:grid!important}
+
+nav a.pf{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+nav a[href="#top"],nav a[href="/"]{order:1}
+nav a.pf{order:2}
+nav a.pt{order:3}
+nav a.nt{order:4}
+nav a[href="/blog/"]{order:5}
+nav a[href="#contact"],nav a[href="/#contact"]{order:6}
+#theme{order:7}
