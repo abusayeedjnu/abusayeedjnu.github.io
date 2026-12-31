@@ -16,7 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=logo">
+<link rel="stylesheet" href="style.css?v=cms">
+<script>if(/^#(skills|education|activities|professional-profile)$/.test(location.hash))location.replace("/profile/"+(location.hash=="#professional-profile"?"":location.hash))</script>
 </head>
 <body>
 <header>
@@ -24,7 +25,7 @@
     <a class="brand logo" href="#top" aria-label="Abu Sayeed Chowdhury, Home"><img src="/as-mark.png" alt="" width="240" height="168"><span class="bn" aria-hidden="true"><b><em>A</em>bu <em>S</em>ayeed</b><small>Chowdhury</small></span></a>
     <nav aria-label="Main">
       <a class="ni" href="#top"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/></svg>Home</a>
-      <a class="pf ni" href="#professional-profile" aria-haspopup="true" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.1-6 8-6s6.5 2 8 6"/></svg>Professional Profile</a>
+      <a class="pf ni" href="/profile/" aria-haspopup="true" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.1-6 8-6s6.5 2 8 6"/></svg>Professional Profile</a>
       <a class="pt ni" href="/projects/" aria-haspopup="true" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Projects</a>
       <a class="nt ni" href="/tools/" aria-haspopup="true" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>Net-Tools</a>
       <a class="ni" href="/blog/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h7M7 17h5"/></svg>Blog &amp; Insights</a>
@@ -35,11 +36,11 @@
   <div id="toolmenu" hidden><a href="/tools/#subnet">Subnet Calculator</a><a href="/tools/#vlsm">VLSM Calculator</a><a href="/tools/#fiber">Fiber Power Budget</a><a href="/tools/#bandwidth">Bandwidth</a><a href="/tools/#terminal">Terminal</a></div>
   <div id="projectmenu" hidden><a href="/projects/#dailybdpress">DailyBDPress</a><a href="/projects/#pjzone">Premium Zone</a></div>
   <div id="profilemenu" hidden>
-    <a href="#about">About Me</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Technical Skills</a>
-    <a href="#education">Education &amp; Training</a>
-    <a href="#activities">Activities &amp; Leadership</a>
+    <a href="/profile/#about">About Me</a>
+    <a href="/profile/#experience">Experience</a>
+    <a href="/profile/#skills">Technical Skills</a>
+    <a href="/profile/#education">Education &amp; Training</a>
+    <a href="/profile/#activities">Activities &amp; Leadership</a>
   </div>
 </header>
 
@@ -86,8 +87,6 @@
   </div><div class="shell"><div class="bar"><i></i><i></i><i></i><span>sayeed@amberit: ~</span></div><div id="out" aria-live="polite"></div>
 <div class="chips"><button type="button">help</button><button type="button">whoami</button><button type="button">experience</button><button type="button">skills</button><button type="button">education</button><button type="button">contact</button><button type="button">clear</button></div>
 <form id="cli"><label for="cmd">sayeed@amberit:~$</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder="Type a Command..."></form></div></div></section>
-
-  <span id="professional-profile" class="profile-anchor"></span>
   <section id="experience">
     <h2>Experience</h2>
     <div class="entry">
@@ -102,52 +101,19 @@
         </ul>
       </div>
     </div>
+    <p class="all"><a href="/profile/">View Full Professional Profile →</a> &nbsp; <a href="/profile/#skills">View Skills →</a></p>
   </section>
 
-  <section id="skills">
-    <h2>Technical Skills</h2>
-    <div class="skills">
-      <div class="skill-card"><h3>Networking</h3><ul><li>VLAN</li><li>Routing and Switching</li><li>Network Configuration</li><li>Network Monitoring</li><li>Troubleshooting</li><li>ISP Core and Access Support</li></ul></div>
-      <div class="skill-card"><h3>Systems</h3><ul><li>Linux</li><li>Windows</li><li>Server Management</li><li>IT Infrastructure Support</li><li>Hardware and Software Support</li></ul></div>
-      <div class="skill-card"><h3>Operations</h3><ul><li>Incident Handling</li><li>Performance Monitoring</li><li>Reporting and Documentation</li><li>Research and Data Analysis</li><li>Stakeholder Coordination</li></ul></div>
-      <div class="skill-card"><h3>Learning Now</h3><ul><li>BGP Routing</li><li>MikroTik (MTCNA)</li><li>Cybersecurity</li><li>Web Development</li></ul></div>
-    </div>
-  </section>
 
   
-<section id="education">
-    <h2>Education &amp; Training</h2>
-    <div class="entry"><div class="when">Session 2021-22</div><div><h3>Master of Social Science in Sociology</h3><p class="org">Jagannath University, Dhaka</p></div></div>
-    <div class="entry"><div class="when">Session 2017-18</div><div><h3>Bachelor of Social Science in Sociology</h3><p class="org">Jagannath University, Dhaka</p></div></div>
-    <h3 style="margin-top:34px">Professional Training</h3>
-    <div class="entry">
-      <div class="when">May 2025 to Feb 2026</div>
-      <div>
-        <h3>Diploma in Network Solutions and System Administration</h3>
-        <p class="org">IsDB-BISEW IT Scholarship Program</p>
-        <ul>
-          <li>Built Foundations in Computer Hardware, Software and IT Support.</li>
-          <li>Trained in Network and System Administration, Server Management, Routing and Switching.</li>
-          <li>Worked Hands-On with Windows and Linux Environments and IT Infrastructure Support.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="entry"><div class="when">Trained</div><div><h3>Diploma in Computer Science and ICT</h3><p class="org">Institute of Information and Communication Technology, SIT Foundation </p></div></div>
-  </section>
 
-  <section id="activities">
-    <h2>Activities &amp; Leadership</h2>
-    <div class="entry"><div class="when">Jan 2025</div><div><h3>Research Assistant</h3><p class="org">Centre for Research and Development (CRD), Project</p></div></div>
-    <div class="entry"><div class="when">2022</div><div><h3>Assistant Researcher, MPhil Program</h3><p class="org">Topic: `Social Bond & Violent Crime in Dhaka City` Institution: Sociology Department, Dhaka University</p></div></div>
-    <div class="entry"><div class="when">2023 to 2024</div><div><h3>Convenor</h3><p class="org">Jagannath University Journalists Association</p></div></div>
-    <div class="entry"><div class="when">2022 to 2024</div><div><h3>JnU Campus Reporter</h3><p class="org">Daily Jaijaidin</p></div></div>
-    <div class="entry"><div class="when">2018-19 and 2022-23</div><div><h3>Chief Executive, Then Communication Secretary</h3><p class="org">Sociology Students Club, Jagannath University</p></div></div>
-    <div class="two" style="margin-top:34px">
-      <div><h3>Workshops and Certificates</h3><ul><li>Certified Teacher, Care Tutors</li><li>Digital Verification Workshop, PreneurLab</li><li>Debate Training, Jagannath University Debating Society (JnUDS)</li><li>Journalism Training, JnUJA</li><li>Rover Scouts Program, Jagannath University</li></ul></div>
-      <div><h3>Languages</h3><ul><li>Bangla: Native</li><li>English: Professional Working Proficiency</li></ul></div>
-    </div>
-  </section>
 
+  <section id="insights">
+    <h2>Blog &amp; Insights</h2>
+    <div class="links-up"><a class="up" href="/blog/vlan-troubleshooting/"><small>Networking</small><h3>A Step by Step Guide to VLAN Troubleshooting</h3><p>Seven Checks for Cisco and MikroTik, from the Physical Port to the Gateway.</p><span>Read Article →</span></a><a class="up" href="/blog/mikrotik-basic-configuration/"><small>Device Configuration</small><h3>MikroTik Basic Router Configuration</h3><p>Secure Login, Addresses, Firewall, DHCP and NAT on RouterOS v7.</p><span>Read Article →</span></a><a class="up" href="/blog/rhel8-local-yum-repository/"><small>System Administration</small><h3>Setting Up a Local YUM Repository in RHEL 8</h3><p>Use the Installation ISO as a Package Source on an Offline Server.</p><span>Read Article →</span></a>
+    </div>
+    <p class="all"><a href="/blog/">View All Articles →</a></p>
+  </section>
   <section id="contact">
     <div class="contact">
       <div>
@@ -164,11 +130,10 @@
 </main>
 
 <footer><div class="wrap">&copy; 2026 Abu Sayeed. Dhaka, Bangladesh. <a href="/admin/" style="float:right;opacity:.55">Admin</a></div></footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
-<script src="portfolio-store.js"></script>
-<script src="script.js"></script>
-<script src="menu.js"></script>
+<script src="script.js?v=home2"></script>
+<script src="menu.js?v=3"></script>
 <script src="live.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+<script src="/cms.js?v=1"></script>
 </body>
 </html>

@@ -420,9 +420,9 @@ nav a.ni svg{flex:none}
 @media(max-width:1060px){header{height:auto}header .wrap{flex-wrap:wrap;padding-block:10px}nav{max-width:100%;overflow-x:auto}}
 @media(max-width:960px){.hero,.about-grid{grid-template-columns:minmax(0,1fr)}.network-card{justify-self:center}}
 
-#toolmenu,#projectmenu{position:fixed;z-index:40;display:grid;min-width:210px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
-#toolmenu a,#projectmenu a{padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:700}
-#toolmenu a:hover,#toolmenu a:focus-visible,#projectmenu a:hover,#projectmenu a:focus-visible{background:var(--surface-2);color:var(--accent)}
+#toolmenu,#projectmenu,#profilemenu{position:fixed;z-index:40;display:grid;min-width:210px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+#toolmenu a,#projectmenu a,#profilemenu a{padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:700}
+#toolmenu a:hover,#toolmenu a:focus-visible,#projectmenu a:hover,#projectmenu a:focus-visible,#profilemenu a:hover,#profilemenu a:focus-visible{background:var(--surface-2);color:var(--accent)}
 
 .projects-page{padding-top:62px}
 .projects-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:34px}
@@ -470,19 +470,6 @@ nav a.ni svg{flex:none}
 :root:not([data-theme="dark"]) .brand.logo em{background-image:linear-gradient(135deg,#00a878,#00778c)}
 
 /* Professional Profile grouped navigation */
-#profilemenu{width:250px!important;max-width:calc(100vw - 24px)!important;height:auto!important;min-height:0!important;max-height:none!important;gap:2px!important;padding:6px!important;overflow:hidden!important}
-#profilemenu>a{width:100%;min-height:38px;display:flex;align-items:center;padding:9px 12px;border-radius:8px;color:var(--ink)!important;text-decoration:none;font-size:.88rem;font-weight:700}
-#profilemenu>a:hover,#profilemenu>a:focus-visible{background:var(--surface-2)}
-.profile-menu-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;color:var(--muted)}
-.profile-menu-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#profilemenu>a>span:last-child{display:grid}
-#profilemenu>a b{font-size:.88rem;font-weight:800}
-#profilemenu>a small{color:var(--muted);font-size:.72rem}
-.profile-anchor{display:block;height:0;scroll-margin-top:84px}
-
-header:has(nav a.pf:hover) #profilemenu,
-header:has(nav a.pf:focus) #profilemenu,
-#profilemenu.force-open{display:grid!important}
 
 nav a.pf{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 nav a[href="#top"],nav a[href="/"]{order:1}
@@ -492,3 +479,34 @@ nav a.nt{order:4}
 nav a[href="/blog/"]{order:5}
 nav a[href="#contact"],nav a[href="/#contact"]{order:6}
 #theme{order:7}
+
+#toolmenu[hidden],#projectmenu[hidden],#profilemenu[hidden]{display:none}
+
+/* blog */
+.post{max-width:820px;margin:auto}.post-step,.post-card{margin:16px 0;padding:22px}.post-step p,.post-card p{color:var(--muted);margin:8px 0}
+.post pre{background:#090c13;color:#e2e8f0;border:1px solid #1e293b;border-radius:10px;padding:12px 14px;overflow-x:auto;font:13px/1.7 "JetBrains Mono",monospace;margin:4px 0 12px}
+.post small,.post-card small{color:var(--accent)}
+.post-step,.post-card{min-height:0!important}
+
+/* home: links to the profile page */
+.links-up{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.up{display:block;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none}
+.up:hover,.up:focus-visible{border-color:var(--accent)}.up p{color:var(--muted);margin:8px 0 14px}.up span{color:var(--accent);font-weight:700}
+@media(max-width:640px){.links-up{grid-template-columns:1fr}}
+
+#insights .up:only-child{grid-column:1/-1}#insights small{color:var(--accent)}#insights h3{margin-top:4px}.all{margin-top:16px}.all a{color:var(--accent);font-weight:700}
+
+/* blog index */
+#insights .links-up{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.blog{max-width:900px;margin:auto}.blog [hidden]{display:none!important}
+#q{width:100%;margin-top:20px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.filters button{padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 .8rem inherit;font-family:inherit;cursor:pointer}
+.filters button[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.bh{margin:34px 0 14px;font-size:1.15rem}.bl{display:flex;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden}.bl:hover{border-color:var(--accent)}
+.bt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 20px}.tag{color:var(--accent);text-transform:uppercase;font-weight:800;letter-spacing:.06em}.bd{color:var(--muted);font-size:.9rem}.bl em{color:var(--muted);font-size:.8rem;font-style:normal}
+.feature{flex-direction:column}.feature img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.feature strong{font-size:1.4rem}
+.list{display:grid;gap:12px}.row{align-items:center;padding:12px}.row img{width:150px;height:110px;object-fit:cover;border-radius:10px;flex:none}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.cat svg{color:var(--accent)}.cat span{color:var(--muted);font-size:.85rem}.cat:hover{border-color:var(--accent)}
+@media(max-width:640px){.cats{grid-template-columns:1fr}.row img{width:90px;height:80px}.row .bd{display:none}}
+
+.post .cover{width:100%;border-radius:16px;margin:12px 0}.post .body img{max-width:100%}.post .body p,.post .body li{color:var(--muted);margin:8px 0}.post .body h3{margin:18px 0 6px}
