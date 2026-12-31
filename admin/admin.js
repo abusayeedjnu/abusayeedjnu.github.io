@@ -1,4 +1,6 @@
 (function () {
+  const storageKey = "portfolio_supabase_config";
+  const contentKey = "portfolio_content";
   let supabase = null;
   let content = null;
   let activeEditor = "experience";
@@ -48,6 +50,8 @@
   };
 
   const $ = (id) => document.getElementById(id);
+  const getConfig = () => { try { return JSON.parse(localStorage.getItem(storageKey)); } catch (_) { return null; } };
+  const saveConfig = (config) => localStorage.setItem(storageKey, JSON.stringify(config));
   const mergeData = (base, saved) => { if (!saved) return structuredClone(base); return { ...structuredClone(base), ...saved }; };
 
   function toast(message) {
@@ -56,40 +60,33 @@
     setTimeout(() => $("toast").classList.remove("show"), 2400);
   }
 
-  // Read the text now on the live page, so the first publish does not overwrite it
-  async function readSite() {
-    const html = await (await fetch("/", { cache: "no-store" })).text();
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    const text = (sel, root = doc) => root.querySelector(sel)?.textContent.trim() || "";
-    const lines = (root) => [...root.querySelectorAll("li")].map((li) => li.textContent.trim()).join("\n");
-    const entries = (id) => [...doc.querySelectorAll(id + " > .entry")].map((e) => ({
-      heading: e.previousElementSibling?.matches("h3") ? e.previousElementSibling.textContent.trim() : "",
-      date: text(".when", e), title: text("h3", e), organization: text(".org", e), details: lines(e)
-    }));
-    const role = doc.querySelector(".role");
-    const links = [...doc.querySelectorAll(".contact-links a")];
-    const email = links[0]?.getAttribute("href").replace("mailto:", "") || "";
-    const about = [...doc.querySelectorAll("#about .lead")].map((p) => p.textContent.trim());
-    return {
-      profile: {
-        name: text(".hero h1"), role: text(".eyebrow"),
-        headline: role ? [...role.childNodes].map((n) => n.nodeName === "STRONG" ? `**${n.textContent}**` : n.textContent).join("").trim() : "",
-        company: text(".portrait-tag strong"),
-        location: [text(".hero-meta span:nth-child(2) b"), text(".hero-meta span:nth-child(2) small")].join(", "),
-        portrait: "/profile.jpg", linkedin: links[1]?.href || "", email, github: links[2]?.href || "",
-        about1: about[0] || "", about2: about[1] || ""
-      },
-      experience: entries("#experience"), education: entries("#education"), activities: entries("#activities"),
-      skills: [...doc.querySelectorAll(".skill-card")].map((c) => ({ title: text("h3", c), items: lines(c) })),
-      contact: { headline: text("#contact .lead"), email, linkedin: text("span:last-child", links[1]), github: text("span:last-child", links[2]) }
-    };
+  async function initSupabase() {
+    let config = getConfig();
+    if (!config) {
+      config = {
+        url: "https://oyojyggdeyulhkbccozt.supabase.co",
+        key: "sb_publishable_-7Wy4bccQ11DuhMa_0gTzg_j_t4vfHd"
+      };
+    }
+    if (!config || !window.supabase) return false;
+    supabase = window.supabase.createClient(config.url, config.key);
+    $("settingsUrl").value = config.url;
+    $("settingsKey").value = config.key;
+    $("settingsStatus").value = "Connected";
+    return true;
   }
 
   async function loadContent() {
-    const { data, error } = await supabase.from("portfolio_content").select("content,updated_at").eq("id", "main").maybeSingle();
-    if (error) throw error;
-    content = data ? data.content : await readSite();
-    if (data) content._updatedAt = data.updated_at;
+    const local = (() => { try { return JSON.parse(localStorage.getItem(contentKey)); } catch (_) { return null; } })();
+    content = mergeData(defaults, local);
+    if (supabase) {
+      const { data, error } = await supabase.from("portfolio_content").select("content,updated_at").eq("id", "main").maybeSingle();
+      if (!error && data) {
+        content = mergeData(defaults, data.content);
+        localStorage.setItem(contentKey, JSON.stringify(content));
+        content._updatedAt = data.updated_at;
+      }
+    }
   }
 
   function fillProfile() {
@@ -148,7 +145,6 @@
     return `<div class="collection-card" data-index="${index}">
       <div class="collection-card-head"><button type="button" data-remove="${index}">Remove</button></div>
       <div class="collection-fields">
-        <label class="full">Heading above this item (optional)<input data-field="heading" value="${escapeHtml(item.heading || "")}"></label>
         <label>Date / period<input data-field="date" value="${escapeHtml(item.date || "")}"></label>
         <label>Title<input data-field="title" value="${escapeHtml(item.title || "")}"></label>
         <label class="full">Organization / source<input data-field="organization" value="${escapeHtml(item.organization || "")}"></label>
@@ -180,28 +176,66 @@
     readCollections();
     const clean = { ...content };
     delete clean._updatedAt;
-    delete clean._updatedAt;
+    localStorage.setItem(contentKey, JSON.stringify(clean));
     $("saveStatus").textContent = "Saving...";
     if (supabase) {
       const { error } = await supabase.from("portfolio_content").upsert({ id: "main", content: clean, updated_at: new Date().toISOString() }, { onConflict: "id" });
       if (error) { $("saveStatus").textContent = "Save failed"; toast(error.message); return false; }
+      await supabase.from("portfolio_events").insert({ event_type: "content_published", metadata: { sections: Object.keys(clean).length } });
     }
     $("saveStatus").textContent = "Published";
     toast("Changes published successfully");
-    content._updatedAt = new Date().toISOString();
     updateMetrics();
     return true;
   }
 
-  function updateMetrics() {
+  async function loadEvents() {
+    if (!supabase) {
+      $("recentEvents").innerHTML = '<div class="activity-item"><i></i><div><b>Local preview mode</b><small>Connect Supabase for live monitoring</small></div></div>';
+      $("analyticsEvents").innerHTML = '<div class="event-row"><span>Time</span><span>Event</span><span>Details</span></div>';
+      return;
+    }
+    const { data, error } = await supabase.from("portfolio_events").select("event_type,metadata,created_at").order("created_at", { ascending: false }).limit(100);
+    if (error) return;
+    renderEvents(data || []);
+  }
+
+  function renderEvents(events) {
+    $("recentEvents").innerHTML = events.slice(0, 8).map((event) => `<div class="activity-item"><i></i><div><b>${escapeHtml(event.event_type.replaceAll("_", " "))}</b><small>${new Date(event.created_at).toLocaleString()}</small></div></div>`).join("") || '<div class="activity-item"><i></i><div><b>No events yet</b><small>Events will appear here</small></div></div>';
+    $("analyticsEvents").innerHTML = '<div class="event-row"><span>Time</span><span>Event</span><span>Details</span></div>' + events.map((event) => `<div class="event-row"><span>${new Date(event.created_at).toLocaleString()}</span><span>${escapeHtml(event.event_type)}</span><span>${escapeHtml(JSON.stringify(event.metadata || {}))}</span></div>`).join("");
+    renderChart(events);
+  }
+
+  function renderChart(events) {
+    const days = Number($("chartRange").value || 7);
+    const counts = {};
+    events.filter((event) => event.event_type === "page_view").forEach((event) => {
+      const key = new Date(event.created_at).toISOString().slice(0, 10);
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    const cols = [];
+    for (let i = days - 1; i >= 0; i--) {
+      const date = new Date(); date.setDate(date.getDate() - i);
+      const key = date.toISOString().slice(0, 10);
+      cols.push({ key, count: counts[key] || 0 });
+    }
+    const max = Math.max(...cols.map((c) => c.count), 1);
+    $("trafficChart").innerHTML = cols.map((c) => `<div class="bar-col" title="${c.count} views"><div class="bar" style="height:${Math.max(3, c.count / max * 100)}%"></div><span>${new Date(c.key).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span></div>`).join("");
+  }
+
+  async function updateMetrics() {
     $("metricSections").textContent = ["experience", "skills", "education", "activities"].filter((key) => content[key]?.length).length;
-    const at = content._updatedAt;
-    $("metricUpdated").textContent = at ? new Date(at).toLocaleDateString() : "Not yet";
-    $("metricUpdatedFull").textContent = at ? new Date(at).toLocaleString() : "Nothing published yet";
+    if (content._updatedAt) {
+      $("metricUpdated").textContent = new Date(content._updatedAt).toLocaleDateString();
+      $("metricUpdatedFull").textContent = new Date(content._updatedAt).toLocaleString();
+    } else { $("metricUpdated").textContent = "Local"; $("metricUpdatedFull").textContent = "Saved in this browser"; }
+    if (!supabase) { $("metricViews").textContent = "0"; return; }
+    const { count } = await supabase.from("portfolio_events").select("*", { count: "exact", head: true }).eq("event_type", "page_view");
+    $("metricViews").textContent = count ?? 0;
   }
 
   async function uploadMedia(file) {
-    if (!supabase || !file) return;
+    if (!supabase || !file) return toast("Connect Supabase before uploading");
     const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g, "-");
     const path = `${Date.now()}-${safeName}`;
     const { error } = await supabase.storage.from("portfolio-media").upload(path, file, { cacheControl: "3600", upsert: false });
@@ -213,7 +247,8 @@
   }
 
   async function loadMedia() {
-        const { data, error } = await supabase.storage.from("portfolio-media").list("", { limit: 100, sortBy: { column: "created_at", order: "desc" } });
+    if (!supabase) { $("mediaGrid").innerHTML = '<p style="padding:20px;color:var(--muted)">Configure Supabase to use the media library.</p>'; return; }
+    const { data, error } = await supabase.storage.from("portfolio-media").list("", { limit: 100, sortBy: { column: "created_at", order: "desc" } });
     if (error) return toast(error.message);
     $("mediaGrid").innerHTML = (data || []).filter((file) => file.name !== ".emptyFolderPlaceholder").map((file) => {
       const url = supabase.storage.from("portfolio-media").getPublicUrl(file.name).data.publicUrl;
@@ -221,28 +256,33 @@
     }).join("");
   }
 
-  async function showApp() {
-    const { data: isAdmin } = await supabase.rpc("is_admin");
-    if (!isAdmin) { await supabase.auth.signOut(); $("loginError").textContent = "This account is not an admin."; return; }
-    try { await loadContent(); } catch (error) { $("loginError").textContent = error.message; return; }
+  async function init() {
+    await initSupabase();
+    await loadContent();
     fillProfile();
     renderEditor();
-    updateMetrics();
+    await updateMetrics();
+    await loadEvents();
     await loadMedia();
+
+    const { data: auth } = supabase ? await supabase.auth.getSession() : { data: {} };
+    if (supabase && auth?.session) await showApp();
+  }
+
+  async function showApp() {
+    const { data: isAdmin } = await supabase.rpc("is_admin");
+    if (!isAdmin) {
+      await supabase.auth.signOut();
+      $("loginError").textContent = "This account is not an admin.";
+      return;
+    }
     $("loginScreen").hidden = true;
     $("app").hidden = false;
   }
 
-  async function init() {
-    if (!window.supabase) { $("loginError").textContent = "Could not load Supabase. Check your connection."; return; }
-    supabase = window.supabase.createClient("https://oyojyggdeyulhkbccozt.supabase.co", "sb_publishable_-7Wy4bccQ11DuhMa_0gTzg_j_t4vfHd");
-    const { data } = await supabase.auth.getSession();
-    if (data.session) await showApp();
-  }
-
   $("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!supabase) return;
+    if (!supabase) { $("loginError").textContent = "Configure Supabase first."; return; }
     $("loginError").textContent = "Signing in...";
     const { error } = await supabase.auth.signInWithPassword({ email: $("email").value, password: $("password").value });
     if (error) $("loginError").textContent = error.message;
@@ -289,6 +329,12 @@
     if (!button) return;
     await navigator.clipboard.writeText(button.dataset.copy);
     toast("Public URL copied");
+  });
+  $("refreshEvents").addEventListener("click", loadEvents);
+  $("chartRange").addEventListener("change", loadEvents);
+  $("saveSettings").addEventListener("click", () => {
+    const config = { url: $("settingsUrl").value.replace(/\/$/, ""), key: $("settingsKey").value.trim() };
+    saveConfig(config); location.reload();
   });
   $("downloadJson").addEventListener("click", () => {
     readProfile(); readCollections();
