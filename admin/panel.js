@@ -4,6 +4,7 @@ const CATS = ["Networking", "System Administration", "Device Configuration", "Te
 const check = ({ data, error }) => { if (error) { say(error.message); throw error; } return data; };
 const get = async (u) => new DOMParser().parseFromString(await (await fetch(u, { cache: "no-store" })).text(), "text/html");
 let posts = [], current = null, dirty = false, node = null;
+let categories = [...CATS];
 
 async function upload(file) {
   if (file.size > 3145728) { say("Image must be under 3 MB."); throw Error("size"); }
@@ -64,7 +65,16 @@ $("page").onchange = () => { if (dirty && !confirm("Discard unpublished changes?
 /* ---------- blog ---------- */
 async function loadPosts() {
   posts = check(await db.from("portfolio_posts").select("*").order("published_at", { ascending: false }));
+  categories = [...new Set([...CATS, ...posts.flatMap((post) => post.categories || [])])];
+  renderCategoryEditor();
   $("import").hidden = posts.length > 0; list();
+}
+function renderCategoryEditor(checked = []) {
+  $("cats").innerHTML = categories.map((category) => `<label><input type="checkbox" value="${escapeCategory(category)}" ${checked.includes(category) ? "checked" : ""}> ${escapeCategory(category)}</label>`).join("");
+  $("fCat").innerHTML = '<option value="">All Categories</option>' + categories.map((category) => `<option value="${escapeCategory(category)}">${escapeCategory(category)}</option>`).join("");
+}
+function escapeCategory(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character]));
 }
 function list() {
   const t = $("search").value.toLowerCase(), c = $("fCat").value, s = $("fStatus").value;
@@ -77,15 +87,26 @@ function list() {
 function edit(p) {
   current = p; $("listView").hidden = true; $("editView").hidden = false;
   for (const k of ["title", "slug", "summary"]) $(k).value = p?.[k] || "";
+  $("author").value = p?.author_name || "Abu Sayeed";
+  $("editTitle").textContent = p ? "Edit article" : "Write article";
   $("coverUrl").value = p?.cover || ""; $("cover").value = ""; $("status").value = p?.status || "draft"; $("featured").checked = !!p?.featured;
   $("date").value = p?.published_at || new Date().toISOString().slice(0, 10); $("body").innerHTML = p?.body || "<p><br></p>";
-  document.querySelectorAll("#cats input").forEach((i) => (i.checked = !!p?.categories.includes(i.value)));
+  renderCategoryEditor(p?.categories || []);
 }
 const back = () => { $("editView").hidden = true; $("listView").hidden = false; };
 $("back").onclick = () => { if (confirm("Leave without saving?")) back(); };
 $("new").onclick = () => edit(null);
 $("search").oninput = $("fCat").onchange = $("fStatus").onchange = list;
 $("cover").onchange = async () => { say("Uploading..."); $("coverUrl").value = await upload($("cover").files[0]); say("Cover uploaded."); };
+$("chooseCover").onclick = () => $("cover").click();
+$("addCategory").onclick = () => {
+  const name = $("categoryCustom").value.trim();
+  if (!name) return say("Enter a category name.");
+  if (!categories.some((category) => category.toLowerCase() === name.toLowerCase())) categories.push(name);
+  renderCategoryEditor([...document.querySelectorAll("#cats input:checked")].map((input) => input.value).concat(name));
+  $("categoryCustom").value = "";
+  say("Category added.");
+};
 $("bt").onmousedown = (e) => e.preventDefault();
 $("bt").onclick = async (e) => {
   const b = e.target.closest("button"); if (!b) return;
@@ -101,7 +122,7 @@ $("save").onclick = async () => {
   const title = $("title").value.trim(), slug = ($("slug").value || title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const categories = [...document.querySelectorAll("#cats input:checked")].map((i) => i.value);
   if (!title || !slug || !categories.length) return say("Title, an English link name and one category are required.");
-  const row = { title, slug, summary: $("summary").value.trim(), categories, cover: $("coverUrl").value.trim(), body: $("body").innerHTML, status: $("status").value, featured: $("featured").checked, published_at: $("date").value };
+  const row = { title, slug, summary: $("summary").value.trim(), author_name: $("author").value.trim() || "Abu Sayeed", categories, cover: $("coverUrl").value.trim(), body: $("body").innerHTML, status: $("status").value, featured: $("featured").checked, published_at: $("date").value };
   if (row.featured) check(await db.from("portfolio_posts").update({ featured: false }).eq("featured", true));
   check(current ? await db.from("portfolio_posts").update(row).eq("id", current.id) : await db.from("portfolio_posts").insert(row));
   await loadPosts(); back(); say("Article saved.");
@@ -125,9 +146,11 @@ $("fCat").innerHTML = '<option value="">All Categories</option>' + CATS.map((c) 
 $("cats").innerHTML = CATS.map((c) => `<label><input type="checkbox" value="${c}"> ${c}</label>`).join("");
 async function start() {
   if (!check(await db.rpc("is_admin"))) { await db.auth.signOut(); return say("This account is not an admin."); }
-  $("login").hidden = true; $("app").hidden = false; say(""); await openPage(); await loadPosts();
+  if ($("loginScreen")) $("loginScreen").hidden = true;
+  if ($("app")) $("app").hidden = false;
+  say(""); await openPage(); await loadPosts();
 }
-$("login").onsubmit = async (e) => { e.preventDefault(); say("Signing in..."); check(await db.auth.signInWithPassword({ email: $("email").value, password: $("password").value })); start(); };
-$("out").onclick = async () => { await db.auth.signOut(); location.reload(); };
+if ($("login")) $("login").onsubmit = async (e) => { e.preventDefault(); say("Signing in..."); check(await db.auth.signInWithPassword({ email: $("email").value, password: $("password").value })); start(); };
+if ($("out")) $("out").onclick = async () => { await db.auth.signOut(); location.reload(); };
 onbeforeunload = (e) => { if (dirty) e.preventDefault(); };
 db.auth.getSession().then(({ data }) => data.session && start());

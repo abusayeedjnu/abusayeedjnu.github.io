@@ -30,7 +30,7 @@
     const box = document.querySelector("#post");
     if (!p) { box.innerHTML = '<p class="lead">Article Not Found.</p>'; return; }
     document.title = p.title + " | Abu Sayeed";
-    box.innerHTML = `<p class="eyebrow"><span></span> ${esc(p.categories[0] || "Article")}</p><h2>${esc(p.title)}</h2><p class="lead">${esc(p.summary)}</p><p><small>${esc(p.published_at)} · ${mins(p)} Min Read</small></p>${p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="">` : ""}<div class="skill-card post-step body"></div>`;
+    box.innerHTML = `<p class="eyebrow"><span></span> ${esc(p.categories[0] || "Article")}</p><h2>${esc(p.title)}</h2><p class="lead">${esc(p.summary)}</p><p><small>By ${esc(p.author_name || "Abu Sayeed")} · ${esc(p.published_at)} · ${mins(p)} Min Read</small></p>${p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="">` : ""}<div class="skill-card post-step body"></div>`;
     box.querySelector(".body").append(clean(p.body));
     return;
   }
@@ -38,9 +38,38 @@
   if (slug) { location.replace("/blog/post/?s=" + slug); return; }
   if (home) home.innerHTML = posts.slice(0, 3).map((p) => `<a class="up" href="${url(p)}"><small>${esc(p.categories[0])}</small><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><span>Read Article →</span></a>`).join("");
   if (blog) {
-    const item = (p, cls) => `<a class="bl ${cls}" href="${url(p)}" data-cat="${esc(p.categories.join("|"))}">${p.cover ? `<img src="${esc(p.cover)}" alt="">` : ""}<span class="bt"><small class="tag">${esc(p.categories[0])}</small><strong>${esc(p.title)}</strong><span class="bd">${esc(p.summary)}</span><em>${esc(p.published_at)} · ${mins(p)} Min Read</em></span></a>`;
+    const item = (p, cls) => `<a class="bl ${cls}" href="${url(p)}" data-cat="${esc(p.categories.join("|"))}">${p.cover ? `<img src="${esc(p.cover)}" alt="">` : ""}<span class="bt"><small class="tag">${esc(p.categories[0])}</small><strong>${esc(p.title)}</strong><span class="bd">${esc(p.summary)}</span><em>By ${esc(p.author_name || "Abu Sayeed")} · ${esc(p.published_at)} · ${mins(p)} Min Read</em></span></a>`;
     blog.querySelector(".feature").outerHTML = item(posts[0], "feature");
     blog.querySelector(".list").innerHTML = posts.slice(1).map((p) => item(p, "row")).join("");
+    const usedCategories = [...new Set(posts.flatMap((post) => post.categories || []))];
+    const filters = blog.querySelector(".filters");
+    const categories = blog.querySelector(".cats");
+    usedCategories.forEach((category) => {
+      if (!filters.querySelector(`[data-f="${CSS.escape(category)}"]`)) filters.insertAdjacentHTML("beforeend", `<button type="button" aria-pressed="false" data-f="${esc(category)}">${esc(category)}</button>`);
+      if (!categories.querySelector(`[data-f="${CSS.escape(category)}"]`)) categories.insertAdjacentHTML("beforeend", `<button type="button" class="cat" data-f="${esc(category)}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><strong>${esc(category)}</strong><span>Articles and insights about ${esc(category)}</span></button>`);
+    });
+    const q = blog.querySelector("#q");
+    const applyFilters = () => {
+      const active = filters.querySelector('[aria-pressed="true"]')?.dataset.f || "";
+      const term = q.value.trim().toLower();
+      let count = 0;
+      [...blog.querySelectorAll(".bl")].forEach((article) => {
+        const ok = (!active || article.dataset.cat.split("|").includes(active)) && article.textContent.concat(article.dataset.cat).toLowerCase().includes(term);
+        article.hidden = !ok;
+        if (ok) count++;
+      });
+      blog.querySelector("#none").hidden = count > 0;
+    };
+    q.addEventListener("input", applyFilters);
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-f]");
+      if (!blog.contains(button)) return;
+      const category = button.dataset.f;
+      [...filters.querySelectorAll("button")].forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.f === category)));
+      if (!category) [...filters.querySelectorAll("button")].forEach((chip) => chip.setAttribute("aria-pressed", String(!chip.dataset.f)));
+      if (button.classList.contains("cat")) q.scrollIntoView({ behavior: "smooth", block: "center" });
+      applyFilters();
+    });
     document.getElementById("q").dispatchEvent(new Event("input"));
   }
 })();

@@ -32,6 +32,8 @@
         <button class="active" data-view="dashboard"><i>⌂</i> Overview</button>
         <button data-view="profile"><i>◉</i> Profile</button>
         <button data-view="content"><i>▦</i> Sections</button>
+        <button data-view="pages"><i>▤</i> Site Pages</button>
+        <button data-view="blog"><i>▱</i> Blog &amp; Insights</button>
         <button data-view="media"><i>▧</i> Media</button>
         <button data-view="analytics"><i>↗</i> Analytics</button>
         <button data-view="settings"><i>⚙</i> Settings</button>
@@ -46,7 +48,7 @@
       <header class="topbar">
         <button id="mobileMenu" class="icon-button" type="button" aria-label="Open menu">☰</button>
         <div><small id="greeting">Admin console</small><h1 id="pageTitle">Overview</h1></div>
-        <div class="top-actions"><span id="saveStatus" class="save-status">Synced</span><button id="publishTop" class="primary" type="button">Publish changes</button></div>
+        <div class="top-actions"><span id="msg" class="save-status"></span><span id="saveStatus" class="save-status">Synced</span><button id="publishTop" class="primary" type="button">Publish changes</button></div>
       </header>
 
       <section class="view active" id="dashboardView">
@@ -103,6 +105,104 @@
         </div>
       </section>
 
+      <section class="view" id="pagesView">
+        <div class="panel page-editor">
+          <div class="panel-head">
+            <div><small>Visual editor</small><h2>Edit website pages</h2></div>
+            <div class="page-actions">
+              <select id="page" aria-label="Select page">
+                <option value="/">Home</option>
+                <option value="/profile/">Professional Profile</option>
+                <option value="/projects/">Projects</option>
+                <option value="/tools/">Net-Tools</option>
+                <option value="/blog/">Blog &amp; Insights</option>
+                <option value="/blog/post/">Article Page</option>
+              </select>
+              <button id="resetPage" class="secondary" type="button">Reset</button>
+              <button id="savePage" class="primary" type="button">Publish page</button>
+            </div>
+          </div>
+          <div class="editor-toolbar" id="tools">
+            <button type="button" data-c="bold"><b>B</b></button>
+            <button type="button" data-c="italic"><i>I</i></button>
+            <button type="button" data-c="insertUnorderedList">List</button>
+            <button type="button" data-a="link">Link</button>
+            <button type="button" data-a="img">Image</button>
+            <button type="button" data-a="copy">Copy block</button>
+            <button type="button" data-a="up">Move up</button>
+            <button type="button" data-a="down">Move down</button>
+            <button type="button" data-a="del">Delete</button>
+          </div>
+          <iframe id="frame" title="Page preview" class="page-frame"></iframe>
+        </div>
+      </section>
+
+      <section class="view" id="blogView">
+        <div class="blog-layout">
+          <div id="listView" class="panel">
+            <div class="panel-head">
+              <div><small>Blog &amp; Insights</small><h2>Manage articles</h2></div>
+              <button id="new" class="primary" type="button">+ New article</button>
+            </div>
+            <div class="blog-filters">
+              <input id="search" type="search" placeholder="Search title or summary">
+              <select id="fCat"><option value="">All Categories</option></select>
+              <select id="fStatus"><option value="">All Status</option><option value="draft">Draft</option><option value="published">Published</option></select>
+            </div>
+            <button id="import" class="secondary import-posts" type="button" hidden>Import existing articles</button>
+            <div id="list" class="article-list"></div>
+          </div>
+
+          <div id="editView" class="panel form-panel" hidden>
+            <div class="panel-head">
+              <div><small>Article editor</small><h2 id="editTitle">Write article</h2></div>
+              <button id="back" class="secondary" type="button">← Articles</button>
+            </div>
+            <div class="article-form">
+              <div class="form-grid article-grid">
+                <label>Article title<input id="title"></label>
+                <label>URL name / slug<input id="slug" placeholder="article-link-name"></label>
+                <label class="full">Short summary<textarea id="summary" rows="3"></textarea></label>
+                <label>Author name<input id="author" value="Abu Sayeed"></label>
+                <label>Published date<input id="date" type="date"></label>
+                <label>Status<select id="status"><option value="draft">Draft</option><option value="published">Published</option></select></label>
+                <label class="full checkbox-line"><input id="featured" type="checkbox"> Feature this article</label>
+                <label class="full">Cover image URL<input id="coverUrl" placeholder="/blog/img/cover.jpg"></label>
+              </div>
+              <div class="cover-upload">
+                <input id="cover" type="file" accept="image/*">
+                <button id="chooseCover" class="secondary" type="button">Upload cover image</button>
+              </div>
+              <div class="category-editor">
+                <div class="panel-head"><div><small>Categories</small><h3>Select or add categories</h3></div></div>
+                <div id="cats" class="category-options"></div>
+                <div class="custom-category">
+                  <input id="categoryCustom" placeholder="New category name">
+                  <button id="addCategory" class="secondary" type="button">Add category</button>
+                </div>
+              </div>
+              <div class="article-body-editor">
+                <div class="panel-head"><div><small>Content</small><h3>Article body</h3></div></div>
+                <div class="editor-toolbar" id="bt">
+                  <button type="button" data-c="bold"><b>B</b></button>
+                  <button type="button" data-c="italic"><i>I</i></button>
+                  <button type="button" data-c="formatBlock" data-v="h2">Heading</button>
+                  <button type="button" data-c="insertUnorderedList">List</button>
+                  <button type="button" data-a="link">Link</button>
+                  <button type="button" data-a="img">Image</button>
+                </div>
+                <div id="body" class="rich-editor" contenteditable="true"></div>
+              </div>
+              <div class="article-actions">
+                <button id="remove" class="danger-button" type="button">Delete article</button>
+                <button id="save" class="primary" type="button">Save article</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <input id="file" type="file" accept="image/*" hidden>
+
       <section class="view" id="analyticsView">
         <div class="panel"><div class="panel-head"><div><small>Monitoring</small><h2>Event log</h2></div><button id="refreshEvents" class="secondary" type="button">Refresh</button></div><div id="analyticsEvents" class="event-table"></div></div>
       </section>
@@ -124,5 +224,6 @@
   <div id="toast" class="toast" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="/admin/admin.js"></script>
+  <script src="/admin/panel.js?v=1"></script>
 </body>
 </html>
