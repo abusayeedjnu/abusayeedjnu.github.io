@@ -510,3 +510,5 @@ nav a[href="#contact"],nav a[href="/#contact"]{order:6}
 @media(max-width:640px){.cats{grid-template-columns:1fr}.row img{width:90px;height:80px}.row .bd{display:none}}
 
 .post .cover{width:100%;border-radius:16px;margin:12px 0}.post .body img{max-width:100%}.post .body p,.post .body li{color:var(--muted);margin:8px 0}.post .body h3{margin:18px 0 6px}
+
+.more-work{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.more-work p{color:var(--muted);font-size:.86rem;margin-bottom:8px}
