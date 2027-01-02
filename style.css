@@ -512,3 +512,14 @@ nav a[href="#contact"],nav a[href="/#contact"]{order:6}
 .post .cover{width:100%;border-radius:16px;margin:12px 0}.post .body img{max-width:100%}.post .body p,.post .body li{color:var(--muted);margin:8px 0}.post .body h3{margin:18px 0 6px}
 
 .more-work{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.more-work p{color:var(--muted);font-size:.86rem;margin-bottom:8px}
+
+/* blog: categories on the left, posts on the right (desktop only) */
+@media(min-width:961px){
+  .blog{max-width:none;display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:28px;grid-template-rows:repeat(10,auto) 1fr;align-content:start}
+  .blog>*{grid-column:1/-1}
+  .blog>.eyebrow{justify-self:start}
+  .blog>h3.bh:not([id]){grid-area:6/1;margin-top:34px}
+  .blog>.cats{grid-area:7/1/12/2;grid-template-columns:1fr;align-content:start;align-self:start}
+  .blog>#fh{grid-area:6/2}.blog>.feature{grid-area:7/2}.blog>#lh{grid-area:8/2}.blog>.list{grid-area:9/2;align-content:start}.blog>#none{grid-area:10/2}
+}
+@media(min-width:961px){.blog>.feature img{aspect-ratio:21/9}}
