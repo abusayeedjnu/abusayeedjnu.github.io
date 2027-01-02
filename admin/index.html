@@ -29,14 +29,10 @@
     <aside class="sidebar">
       <a class="brand logo" href="/" aria-label="Abu Sayeed Chowdhury, Home"><img src="/as-mark.png" alt="" width="240" height="168"><span class="bn" aria-hidden="true"><b><em>A</em>bu <em>S</em>ayeed</b><small>Chowdhury</small></span></a>
       <nav id="sideNav" aria-label="Admin navigation">
-        <button class="active" data-view="dashboard"><i>⌂</i> Overview</button>
-        <button data-view="profile"><i>◉</i> Profile</button>
-        <button data-view="content"><i>▦</i> Sections</button>
         <button data-view="pages"><i>▤</i> Site Pages</button>
         <button data-view="blog"><i>▱</i> Blog &amp; Insights</button>
         <button data-view="media"><i>▧</i> Media</button>
-        <button data-view="analytics"><i>↗</i> Analytics</button>
-        <button data-view="settings"><i>⚙</i> Settings</button>
+        <button data-view="settings"><i>⚙</i> Menu &amp; Logo</button>
       </nav>
       <div class="sidebar-foot">
         <a href="/" target="_blank">View portfolio ↗</a>
@@ -209,13 +205,14 @@
 
       <section class="view" id="settingsView">
         <div class="panel form-panel">
-          <div class="panel-head"><div><small>Backend</small><h2>Supabase settings</h2></div></div>
-          <div class="form-grid">
-            <label>Project URL<input id="settingsUrl"></label>
-            <label>Anonymous key<textarea id="settingsKey" rows="4"></textarea></label>
-            <label>Connection status<input id="settingsStatus" value="Checking..." readonly></label>
-          </div>
-          <div class="settings-actions"><button id="saveSettings" class="primary" type="button">Save configuration</button><button id="downloadJson" class="secondary" type="button">Export content JSON</button></div>
+          <div class="panel-head"><div><small>Whole site</small><h2>Menu, logo &amp; terminal</h2></div></div>
+          <label>Menu names, one per line: Old Name = New Name (use - to hide)<textarea id="sMenu" rows="5" placeholder="Blog &amp; Insights = Blog"></textarea></label>
+          <label>Logo image address<input id="sLogo" placeholder="/as-mark.png"></label><button id="sUpload" type="button" class="secondary">Upload new logo</button>
+          <label>Name beside the logo<input id="sName" placeholder="Abu Sayeed"></label>
+          <label>Small line below it<input id="sSub" placeholder="Chowdhury"></label>
+          <label>Terminal whoami text<textarea id="sWho" rows="3"></textarea></label>
+          <button id="sSave" type="button" class="primary">Publish settings</button>
+          <div hidden><input id="settingsUrl"><input id="settingsKey"><input id="settingsStatus"><button id="saveSettings" type="button"></button><button id="downloadJson" type="button"></button></div>
         </div>
       </section>
     </main>
@@ -224,6 +221,6 @@
   <div id="toast" class="toast" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="/admin/admin.js"></script>
-  <script src="/admin/panel.js?v=1"></script>
+  <script src="/admin/panel.js?v=3"></script>
 </body>
 </html>

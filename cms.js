@@ -10,11 +10,24 @@
     t.content.querySelectorAll("*").forEach((e) => [...e.attributes].forEach((a) => { if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) e.removeAttribute(a.name); }));
     return t.content;
   };
+  const { data: site } = await db.from("portfolio_content").select("content").eq("id", "site").maybeSingle();
+  if (site?.content) {
+    const c = site.content, map = new Map(String(c.menu || "").split("\n").map((l) => l.split("=").map((x) => x.trim())).filter((x) => x[0] && x[1]));
+    document.querySelectorAll("header nav a, #toolmenu a, #projectmenu a, #profilemenu a").forEach((a) => {
+      const node = [...a.childNodes].reverse().find((n) => n.nodeType === 3 && n.nodeValue.trim()), to = node && map.get(node.nodeValue.trim());
+      if (to === "-") a.hidden = true, a.style.display = "none"; else if (to) node.nodeValue = to;
+    });
+    const img = document.querySelector(".brand.logo img"), name = document.querySelector(".brand .bn b"), sub = document.querySelector(".brand .bn small");
+    if (img && /^(https:\/\/|\/)/.test(c.logo || "")) { img.src = c.logo; img.removeAttribute("width"); img.removeAttribute("height"); }
+    if (name && c.name) name.textContent = c.name;
+    if (sub && c.subname) sub.textContent = c.subname;
+    if (c.whoami) window.siteWhoami = c.whoami;
+  }
   // saved page edits; live widgets keep their original nodes so they stay working
   const { data: page } = await db.from("portfolio_content").select("content").eq("id", "page:" + path).maybeSingle();
   if (page?.content?.main && main) {
     const next = clean(page.content.main);
-    ["#live", ".shell"].forEach((s) => { const old = main.querySelector(s), slot = next.querySelector(s); if (old && slot) slot.replaceWith(old); });
+    ["#live", ".shell", "#q", ".filters", ".cats", "input[id]", "select[id]", "#res", "#vo", "#fo", "#bo", "#log"].forEach((s) => main.querySelectorAll(s).forEach((old) => { const slot = next.querySelector(old.id ? "#" + old.id : s); if (slot) slot.replaceWith(old); }));
     main.replaceChildren(next);
     if (foot && page.content.footer) foot.replaceChildren(clean(page.content.footer));
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
@@ -51,7 +64,7 @@
     const q = blog.querySelector("#q");
     const applyFilters = () => {
       const active = filters.querySelector('[aria-pressed="true"]')?.dataset.f || "";
-      const term = q.value.trim().toLower();
+      const term = q.value.trim().toLowerCase();
       let count = 0;
       [...blog.querySelectorAll(".bl")].forEach((article) => {
         const ok = (!active || article.dataset.cat.split("|").includes(active)) && article.textContent.concat(article.dataset.cat).toLowerCase().includes(term);

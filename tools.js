@@ -9,7 +9,7 @@ const rows={Network:str(n),Mask:str(m),Broadcast:c>=31?'none':str(bc),'First Hos
 $('res').innerHTML=Object.entries(rows).map(([k,v])=>`<span><b>${k}:</b> ${v}</span>`).join('')}
 $('ip').oninput=$('cidr').onchange=calc;calc();
 const C={help:'whoami, skills, contact, clear',whoami:'Abu Sayeed, Assistant System Engineer, Core Access Team, Amber IT Limited',skills:'VLAN, routing and switching, monitoring, troubleshooting, Linux, Windows',contact:'abusayeedjnu13@gmail.com'};
-$('in').onkeydown=e=>{if(e.key!='Enter')return;const v=e.target.value.trim().toLowerCase();e.target.value='';const l=$('log');l.textContent=v=='clear'?'':l.textContent+'\n$ '+v+'\n'+(C[v]||'Unknown Command. Type help.');l.scrollTop=l.scrollHeight};
+$('in').onkeydown=e=>{if(e.key!='Enter')return;const v=e.target.value.trim().toLowerCase();e.target.value='';const l=$('log');l.textContent=v=='clear'?'':l.textContent+'\n$ '+v+'\n'+((v=='whoami'&&window.siteWhoami)||C[v]||'Unknown Command. Type help.');l.scrollTop=l.scrollHeight};
 const fx=n=>String(+n.toFixed(2));
 function vlsm(){
 const m=$('vb').value.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);

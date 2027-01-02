@@ -52,7 +52,7 @@
 if(!o||!cli)return;
 const q=s=>[...document.querySelectorAll(s)].map(e=>e.textContent.trim());
 const c={help:()=>'Commands: whoami, experience, skills, education, contact, tools, clear',
-whoami:()=>'Abu Sayeed Chowdhury\nAssistant System Engineer, Core Access Team\nAmber IT Limited, Dhaka',
+whoami:()=>window.siteWhoami||'Abu Sayeed Chowdhury\nAssistant System Engineer, Core Access Team\nAmber IT Limited, Dhaka',
 experience:()=>q('#experience li').join('\n'),
 skills:()=>[...document.querySelectorAll('.skill-card')].map(k=>'['+k.querySelector('h3').textContent+'] '+[...k.querySelectorAll('li')].map(l=>l.textContent).join(', ')).join('\n')||'See Skills on the Profile Page: /profile/#skills',
 education:()=>q('#education .entry h3').join('\n')||'See Education on the Profile Page: /profile/#education',

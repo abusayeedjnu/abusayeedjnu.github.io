@@ -141,7 +141,8 @@ $("import").onclick = async () => {
 
 /* ---------- login and tabs ---------- */
 const tab = (blog) => { $("pages").hidden = blog; $("blog").hidden = !blog; $("tBlog").classList.toggle("on", blog); $("tPages").classList.toggle("on", !blog); };
-$("tPages").onclick = () => tab(false); $("tBlog").onclick = () => tab(true);
+if ($("tPages")) $("tPages").onclick = () => tab(false);
+if ($("tBlog")) $("tBlog").onclick = () => tab(true);
 $("fCat").innerHTML = '<option value="">All Categories</option>' + CATS.map((c) => `<option>${c}</option>`).join("");
 $("cats").innerHTML = CATS.map((c) => `<label><input type="checkbox" value="${c}"> ${c}</label>`).join("");
 async function start() {
@@ -153,4 +154,24 @@ async function start() {
 if ($("login")) $("login").onsubmit = async (e) => { e.preventDefault(); say("Signing in..."); check(await db.auth.signInWithPassword({ email: $("email").value, password: $("password").value })); start(); };
 if ($("out")) $("out").onclick = async () => { await db.auth.signOut(); location.reload(); };
 onbeforeunload = (e) => { if (dirty) e.preventDefault(); };
-db.auth.getSession().then(({ data }) => data.session && start());
+// admin.js handles sign-in, so load the editors once it shows the app
+let started = false;
+const boot = () => { if (!started && $("app") && !$("app").hidden) { started = true; start(); } };
+if ($("app")) new MutationObserver(boot).observe($("app"), { attributes: true, attributeFilter: ["hidden"] });
+boot();
+
+/* ---------- menu, logo and terminal ---------- */
+const FIELDS = { sMenu: "menu", sLogo: "logo", sName: "name", sSub: "subname", sWho: "whoami" };
+async function loadSite() {
+  const row = check(await db.from("portfolio_content").select("content").eq("id", "site").maybeSingle());
+  for (const [id, key] of Object.entries(FIELDS)) $(id).value = row?.content?.[key] || "";
+}
+$("sUpload").onclick = async () => { $("sLogo").value = await pick(); say("Logo uploaded. Press Publish settings."); };
+$("sSave").onclick = async () => {
+  const content = Object.fromEntries(Object.entries(FIELDS).map(([id, key]) => [key, $(id).value.trim()]));
+  check(await db.from("portfolio_content").upsert({ id: "site", content, updated_at: new Date().toISOString() }));
+  say("Settings published.");
+};
+// hide controls from the old form editor, and open Site Pages first
+const tidy = () => { if ($("app").hidden) return; $("publishTop")?.remove(); document.querySelector('[data-view="pages"]').click(); loadSite(); seen.disconnect(); };
+const seen = new MutationObserver(tidy); seen.observe($("app"), { attributes: true, attributeFilter: ["hidden"] }); tidy();
